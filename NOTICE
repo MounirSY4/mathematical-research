@@ -1,0 +1,10 @@
+Mathematical research
+Copyright 2026 Mounir Sy
+https://github.com/MounirSY4/mathematical-research
+
+Mounir Sy directed this work with OpenAI Codex.
+
+The Lean file for result 008 adapts material from Open Math Agents,
+https://github.com/lefttosolve2/open-math-agents/pull/79615.
+Original statement by @blakestone-x and conditional proof by @nnkostov.
+TilingBridge.lean describes the modifications and includes the license.

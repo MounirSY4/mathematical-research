@@ -1,9 +1,22 @@
+Mathematical research
 Copyright 2026 Mounir Sy
 
-Mounir Sy reserves all rights in his original contributions unless a file
-states a different license. This notice grants no additional rights.
+Papers, verification reports and documentation
 
-Third-party material remains subject to its own terms. In particular,
-results/008-tiling-bridge/TilingBridge.lean is distributed under the
-Apache License, Version 2.0. That file includes its attribution, notices
-and license text.
+Mounir Sy licenses his original text and illustrations in the PDF and
+Markdown files under the Creative Commons Attribution 4.0 International
+License (CC BY 4.0). Give appropriate credit, link to the license and
+indicate any changes. See LICENSES/CC-BY-4.0.txt or
+https://creativecommons.org/licenses/by/4.0/.
+
+Lean sources, scripts and build configuration
+
+Mounir Sy licenses his original code under the Apache License, Version 2.0.
+See LICENSES/Apache-2.0.txt or https://www.apache.org/licenses/LICENSE-2.0.
+See NOTICE for attribution information.
+
+Third-party contributions remain subject to their own terms. The source
+of result 008 includes its original notices and Apache 2.0 license.
+
+CITATIONS.bib gives a suggested citation for each paper. CITATION.cff
+identifies the collection.

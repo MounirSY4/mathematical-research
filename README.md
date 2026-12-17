@@ -19,7 +19,7 @@ Let $M(n)$ be the largest number of edges in an edge-magic simple graph on $n$ v
 
 $$
 \lim_{n\to\infty}\frac{M(n)}{n^2}
-= \sup_{k\ge 4}\frac{k^2+M(k^2)}{(k^2+25k)^2}.
+= \sup_{k\in\mathbb{N},\ k\ge 4}\frac{k^2+M(k^2)}{(k^2+25k)^2}.
 $$
 
 The construction amplifies a finite labelling and repairs the missing sums. The formula establishes convergence and leaves the numerical value of the limit undetermined.
@@ -66,7 +66,10 @@ The collection includes partial results and proof methods. Formal verification c
 
 ## Citation
 
-Cite the specific paper by author and title. Include the result ID and a link to the version you used. The [citation file](CITATION.cff) describes the collection. See the [reuse terms](LICENSE) and file-specific credits.
+Cite the specific paper by author and title. Include the result ID and a link to the version you used. Copy a [BibTeX entry for an individual paper](CITATIONS.bib) or use the [citation file for the collection](CITATION.cff).
+
+The papers and reports use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). The Lean code and scripts use [Apache 2.0](LICENSES/Apache-2.0.txt). See [reuse terms](LICENSE) and [attribution notices](NOTICE).
+
 
 ## Acknowledgments
 

@@ -52,4 +52,5 @@ for source in "${files[@]}"; do
     total=$((total+expected))
     printf 'Passed %s (%d axiom reports)\n' "$name" "$expected"
 done
+if (( ${#files[@]} == 1 )); then exit 0; fi
 printf 'Passed %d files, %d axiom reports and %d fresh replays.\n' "${#files[@]}" "$total" "${#files[@]}"
