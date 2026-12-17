@@ -3,11 +3,25 @@
 **Mounir Sy** · Combinatorics and number theory
 
 [![Lean verification](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml)
-`11 research notes` `11 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
+`12 research notes` `12 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
 
 [Catalogue](CATALOGUE.md) · [Verification](VERIFICATION.md) · [How to cite](#citation) · [Releases](https://github.com/MounirSY4/mathematical-research/releases)
 
 ## Featured results
+
+### Thin additive bases in cyclic groups and directed circulants of diameter two
+
+*Ben Green · [100 Open Problems, Problem 33](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=18)*
+
+How few marks on a clock can generate every position by adding two marked positions? A mark can be used twice. For arbitrarily large orders $q$, there are sets $A$ with
+
+$$
+A+A=\mathbb Z/q\mathbb Z,\qquad |A|=(\sqrt{2}+o(1))\sqrt q.
+$$
+
+Counting unordered pairs shows that the constant is optimal. The same construction gives a sharp graph bound. The largest directed circulant of outdegree $d$ and diameter two has $(1/2+o(1))d^2$ vertices as $d$ grows. The prime-order variant of Green’s question remains outside this result.
+
+[Read the paper](results/012-green-33/Green33.pdf) · [Green 33 in Lean](results/012-green-33/Green33.lean#L2409) · [Graph theorem](results/012-green-33/Green33.lean#L2595) · [Verification report](results/012-green-33/Verification.pdf)
 
 ### Difference bases in cyclic groups of arbitrary order
 
@@ -46,6 +60,7 @@ Each title links to the paper. The [full catalogue](CATALOGUE.md) gives the scop
 
 | ID | Paper | Field | Lean source |
 | :-- | :-- | :-- | :-- |
+| 012 | [Thin cyclic bases and directed circulants](results/012-green-33/Green33.pdf) | Additive combinatorics and graph theory | [Proof](results/012-green-33/Green33.lean) |
 | 011 | [Cyclic difference bases](results/011-cyclic-bases/CyclicBases.pdf) | Additive combinatorics | [Proof](results/011-cyclic-bases/CyclicBases.lean) |
 | 010 | [Edge-magic graph density](results/010-pikhurko/Pikhurko.pdf) | Extremal graph theory | [Proof](results/010-pikhurko/Pikhurko.lean) |
 | 009 | [Finite telescoping certificates](results/009-sum-certificates/SumCertificates.pdf) | Symbolic summation | [Proof](results/009-sum-certificates/SumCertificates.lean) |
@@ -73,6 +88,8 @@ flowchart LR
   J["Restricted additive bases"] --> K
   K --> L["011 · Cyclic difference bases"]
   M["Singer difference sets"] --> L
+  K --> N["012 · Thin cyclic bases and directed circulants"]
+  L --> N
 ```
 
 ## Verification
@@ -91,4 +108,4 @@ The papers and reports use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). The Lean code an
 
 Mounir Sy directed this work with OpenAI Codex.
 
-The catalogue credits the earlier work used in the [edge-magic construction](CATALOGUE.md#010) and the [tiling proof](CATALOGUE.md#008).
+The catalogue credits earlier work used in the [cyclic sum construction](CATALOGUE.md#012), the [edge-magic construction](CATALOGUE.md#010) and the [tiling proof](CATALOGUE.md#008).

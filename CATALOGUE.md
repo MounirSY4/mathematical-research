@@ -6,6 +6,18 @@ The numbers stay fixed across releases. Each entry links to the manuscript, full
 
 A **resolution** answers the particular question stated in the note. A **partial result** settles a narrower question. A **generalization** treats a family of parameters. A **method** supplies a reusable construction or checker. These labels describe scope and make no claim of priority or external review.
 
+<a id="012"></a>
+
+## 012 · Thin additive bases in cyclic groups and directed circulants of diameter two
+
+**Resolution** · [Paper](results/012-green-33/Green33.pdf) · [Lean source](results/012-green-33/Green33.lean) · [Verification report](results/012-green-33/Verification.pdf)
+
+For arbitrarily large $q$, a set $A$ of $(\sqrt 2+o(1))\sqrt q$ residues modulo $q$ suffices to cover every residue as a sum of two elements. This answers [Green’s Problem 33](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=18) in the [Formal Conjectures formulation](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/33.lean). The orders in this construction are composite.
+
+The proof uses the compatible matchings of [010](#010), adapts [Davis’s representation intervals](https://itsdavis.com/solved-conjectures/results/erdos-819-quasi-sidon/sharp/) to cover sums and shares the cost of exceptional residues as in [011](#011). The spacing of the constructions gives a second theorem. The maximum order of a directed circulant of outdegree $d$ and diameter exactly two is asymptotic to $d^2/2$ over all degrees. Compare [Bevan, Erskine and Lewis](https://arxiv.org/abs/1506.04962) and [Madrigal](https://airr.science/papers/ARR-2026-2QBTAXJ71M8D2RG4/versions/v1/).
+
+[`Thin.scale`](results/012-green-33/Green33.lean#L2315) · [`Green33.green_33`](results/012-green-33/Green33.lean#L2409) · [Definition of diameter](results/012-green-33/Green33.lean#L2442) · [`DirectedCycle.diameter_two_limit`](results/012-green-33/Green33.lean#L2595)
+
 <a id="011"></a>
 
 ## 011 · Cyclic difference bases
