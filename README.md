@@ -51,11 +51,11 @@ Arrows show where an argument or construction enters another result. Each Lean f
 flowchart LR
   A["002 · Gap obstruction"] --> B["003 · Multiplicity and large gaps"]
   C["004 · Array recurrence"] --> D["008 · Tiling identity"]
-  E["Open Math Agents · Conditional proof"] --> D
+  E["Conditional tiling proof"] --> D
   F["005 · Diagonal recurrence"] --> H["009 · Telescoping certificates"]
   G["006 · Row recurrences"] --> H
-  I["Cinna Davis · Sparse differences and two-stamp constructions"] --> K["010 · Edge-magic graphs"]
-  J["Discovery Lab · Restricted additive bases"] --> K
+  I["Sparse differences and two-stamp constructions"] --> K["010 · Edge-magic graphs"]
+  J["Restricted additive bases"] --> K
 ```
 
 ## Verification
@@ -70,9 +70,8 @@ Cite the specific paper by author and title. Include the result ID and a link to
 
 The papers and reports use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). The Lean code and scripts use [Apache 2.0](LICENSES/Apache-2.0.txt). See [reuse terms](LICENSE) and [attribution notices](NOTICE).
 
-
 ## Acknowledgments
 
 Mounir Sy directed this work with OpenAI Codex.
 
-The edge-magic construction draws on Cinna Davis’s [sparse-difference](https://itsdavis.com/solved-conjectures/results/erdos-819-quasi-sidon/sharp/) and [two-stamp](https://itsdavis.com/solved-conjectures/results/rohrbach-finite-bases/) constructions and Discovery Lab’s [restricted additive bases](https://github.com/yukari-C-byte/restricted-additive-2-bases). The tiling proof builds on [Open Math Agents](https://github.com/lefttosolve2/open-math-agents/pull/79615), with the original statement by @blakestone-x and the conditional proof by @nnkostov.
+The catalogue credits the earlier work used in the [edge-magic construction](CATALOGUE.md#010) and the [tiling proof](CATALOGUE.md#008).

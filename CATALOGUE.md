@@ -14,7 +14,7 @@ A **resolution** answers the particular question stated in the note. A **partial
 
 Pikhurko asks whether the maximum number of edges in an edge-magic simple graph on $n$ vertices, divided by $n^2$, converges. The proof gives convergence and a supremum formula. The numerical value of the limit remains undetermined by the formula.
 
-See [Problem 7, p. 2101](https://opikhurko.warwick.ac.uk/E/Pikhurko06dm.pdf#page=5). The proof adapts constructions by Cinna Davis and Discovery Lab. The paper explains where each enters the argument.
+See [Problem 7, p. 2101](https://opikhurko.warwick.ac.uk/E/Pikhurko06dm.pdf#page=5). The proof adapts C. Davis’s [sparse-difference](https://itsdavis.com/solved-conjectures/results/erdos-819-quasi-sidon/sharp/) and [two-stamp](https://itsdavis.com/solved-conjectures/results/rohrbach-finite-bases/) constructions and Discovery Lab’s work on [restricted additive bases](https://github.com/yukari-C-byte/restricted-additive-2-bases).
 
 [`Pikhurko.problem7_simpleGraph`](results/010-pikhurko/Pikhurko.lean#L2914) · [`Pikhurko.tendsto_M`](results/010-pikhurko/Pikhurko.lean#L2798) · [`Pikhurko.amplification`](results/010-pikhurko/Pikhurko.lean#L2599)
 
@@ -38,7 +38,7 @@ The file develops the examples from [005](#005) and [006](#006) as applications 
 
 For every $n\ge 4$, the number of L-tetromino tilings of a $4\times 2n$ rectangle with no vertical fault equals the number of admissible $(n-1)\times 3$ binary arrays. The formalization connects the cell and row definitions at the boundaries as well as in the interior.
 
-The recurrence from [004](#004) supplies the missing hypothesis of a [conditional proof by Open Math Agents](https://github.com/lefttosolve2/open-math-agents/pull/79615). The source retains the original credits and Apache 2.0 license. See [A084481](https://oeis.org/A084481) and [A183304](https://oeis.org/A183304).
+The recurrence from [004](#004) supplies the missing hypothesis of a [conditional proof by Open Math Agents](https://github.com/lefttosolve2/open-math-agents/pull/79615). The original statement is by @blakestone-x and the conditional proof by @nnkostov. The source retains the original credits and Apache 2.0 license. See [A084481](https://oeis.org/A084481) and [A183304](https://oeis.org/A183304).
 
 [`TilingBridge.literal`](results/008-tiling-bridge/TilingBridge.lean#L2751) · [`TilingBridge.identity`](results/008-tiling-bridge/TilingBridge.lean#L2748)
 
