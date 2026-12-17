@@ -3,11 +3,25 @@
 **Mounir Sy** · Combinatorics and number theory
 
 [![Lean verification](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml)
-`10 research notes` `10 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
+`11 research notes` `11 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
 
 [Catalogue](CATALOGUE.md) · [Verification](VERIFICATION.md) · [How to cite](#citation) · [Releases](https://github.com/MounirSY4/mathematical-research/releases)
 
-## Featured result
+## Featured results
+
+### Difference bases in cyclic groups of arbitrary order
+
+*Banakh and Gavrylkiv · [Problem 4.20 and its consequences](https://arxiv.org/pdf/1702.02631v6#page=10) · 2017*
+
+How many marks on a circle of $N$ equally spaced positions suffice to realize every displacement as a difference of two marks? If $\Delta(C_N)$ is the minimum, then
+
+$$
+\lim_{N\to\infty} \frac{\Delta(C_N)}{\sqrt N}=1.
+$$
+
+The proof compares two integer representatives of each displacement. In most blocks, signed division absorbs the carry caused by changing the modulus. One shared set of extra marks covers the exceptional blocks.
+
+[Read the paper](results/011-cyclic-bases/CyclicBases.pdf) · [Inspect the Lean theorem](results/011-cyclic-bases/CyclicBases.lean#L927) · [Verification report](results/011-cyclic-bases/Verification.pdf)
 
 ### Convergence of the maximum edge density of edge-magic graphs
 
@@ -32,6 +46,7 @@ Each title links to the paper. The [full catalogue](CATALOGUE.md) gives the scop
 
 | ID | Paper | Field | Lean source |
 | :-- | :-- | :-- | :-- |
+| 011 | [Cyclic difference bases](results/011-cyclic-bases/CyclicBases.pdf) | Additive combinatorics | [Proof](results/011-cyclic-bases/CyclicBases.lean) |
 | 010 | [Edge-magic graph density](results/010-pikhurko/Pikhurko.pdf) | Extremal graph theory | [Proof](results/010-pikhurko/Pikhurko.lean) |
 | 009 | [Finite telescoping certificates](results/009-sum-certificates/SumCertificates.pdf) | Symbolic summation | [Proof](results/009-sum-certificates/SumCertificates.lean) |
 | 008 | [Fault-free L-tetromino tilings](results/008-tiling-bridge/TilingBridge.pdf) | Enumerative combinatorics | [Proof](results/008-tiling-bridge/TilingBridge.lean) |
@@ -56,6 +71,8 @@ flowchart LR
   G["006 · Row recurrences"] --> H
   I["Sparse differences and two-stamp constructions"] --> K["010 · Edge-magic graphs"]
   J["Restricted additive bases"] --> K
+  K --> L["011 · Cyclic difference bases"]
+  M["Singer difference sets"] --> L
 ```
 
 ## Verification

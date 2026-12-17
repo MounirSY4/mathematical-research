@@ -6,6 +6,18 @@ The numbers stay fixed across releases. Each entry links to the manuscript, full
 
 A **resolution** answers the particular question stated in the note. A **partial result** settles a narrower question. A **generalization** treats a family of parameters. A **method** supplies a reusable construction or checker. These labels describe scope and make no claim of priority or external review.
 
+<a id="011"></a>
+
+## 011 · Cyclic difference bases
+
+**Resolution** · [Paper](results/011-cyclic-bases/CyclicBases.pdf) · [Lean source](results/011-cyclic-bases/CyclicBases.lean) · [Verification report](results/011-cyclic-bases/Verification.pdf)
+
+For every positive integer $N$, let $\Delta(C_N)$ be the least size of a subset of the cyclic group of order $N$ whose differences cover the group. The ratio $\Delta(C_N)/\sqrt N$ tends to one. This answers [Banakh and Gavrylkiv’s Problem 4.20](https://arxiv.org/pdf/1702.02631v6#page=10). Problems 4.21 through 4.23 follow by restriction to primes and prime powers. The paper counts these as consequences of a single result.
+
+The construction uses [Singer’s theorem](https://doi.org/10.1090/S0002-9947-1938-1501951-4) and adapts the shared repairs of [010](#010) to changes of modulus. The file proves the finite-field input directly.
+
+[`CyclicBasis.delta`](results/011-cyclic-bases/CyclicBases.lean#L611) · [`CyclicBasis.Digit.transfer`](results/011-cyclic-bases/CyclicBases.lean#L180) · [`CyclicBasis.problem420`](results/011-cyclic-bases/CyclicBases.lean#L927) · [Consequences](results/011-cyclic-bases/CyclicBases.lean#L944)
+
 <a id="010"></a>
 
 ## 010 · Edge-magic graph density
