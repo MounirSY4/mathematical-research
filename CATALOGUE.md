@@ -1,0 +1,127 @@
+# Research catalogue
+
+[Overview](README.md) · [Verification](VERIFICATION.md) · [Cite the collection](CITATION.cff)
+
+The numbers stay fixed across releases. Each entry links to the manuscript, full Lean source, and verification report. The declaration links open the corresponding lines of Lean.
+
+A **resolution** answers the particular question stated in the note. A **partial result** settles a narrower question. A **generalization** treats a family of parameters. A **method** supplies a reusable construction or checker. These labels describe scope and make no claim of priority or external review.
+
+<a id="010"></a>
+
+## 010 · Edge-magic graph density
+
+**Resolution** · [Paper](results/010-pikhurko/Pikhurko.pdf) · [Lean source](results/010-pikhurko/Pikhurko.lean) · [Verification report](results/010-pikhurko/Verification.pdf)
+
+Pikhurko asks whether the maximum number of edges in an edge-magic simple graph on $n$ vertices, divided by $n^2$, converges. The proof gives convergence and a supremum formula. The numerical value of the limit remains undetermined by the formula.
+
+See [Problem 7, p. 2101](https://opikhurko.warwick.ac.uk/E/Pikhurko06dm.pdf#page=5). The proof adapts constructions by Cinna Davis and Discovery Lab. The paper explains where each enters the argument.
+
+[`Pikhurko.problem7_simpleGraph`](results/010-pikhurko/Pikhurko.lean#L2914) · [`Pikhurko.tendsto_M`](results/010-pikhurko/Pikhurko.lean#L2798) · [`Pikhurko.amplification`](results/010-pikhurko/Pikhurko.lean#L2599)
+
+<a id="009"></a>
+
+## 009 · Finite telescoping certificates
+
+**Method** · [Paper](results/009-sum-certificates/SumCertificates.pdf) · [Lean source](results/009-sum-certificates/SumCertificates.lean) · [Verification report](results/009-sum-certificates/Verification.pdf)
+
+A finite rational sum vanishes exactly when its terms are consecutive differences of a sequence with equal endpoints. The Lean checker verifies the differences and both endpoints. Applications include the two Hanna recurrences, weighted binomial sums, squares and Franel numbers.
+
+The file develops the examples from [005](#005) and [006](#006) as applications of the checker.
+
+[`SumCertificates.sound`](results/009-sum-certificates/SumCertificates.lean#L26) · [`SumCertificates.complete`](results/009-sum-certificates/SumCertificates.lean#L32) · [`SumCertificates.franel`](results/009-sum-certificates/SumCertificates.lean#L688)
+
+<a id="008"></a>
+
+## 008 · Fault-free tilings and binary arrays
+
+**Resolution** · [Paper](results/008-tiling-bridge/TilingBridge.pdf) · [Lean source](results/008-tiling-bridge/TilingBridge.lean) · [Verification report](results/008-tiling-bridge/Verification.pdf)
+
+For every $n\ge 4$, the number of L-tetromino tilings of a $4\times 2n$ rectangle with no vertical fault equals the number of admissible $(n-1)\times 3$ binary arrays. The formalization connects the cell and row definitions at the boundaries as well as in the interior.
+
+The recurrence from [004](#004) supplies the missing hypothesis of a [conditional proof by Open Math Agents](https://github.com/lefttosolve2/open-math-agents/pull/79615). The source retains the original credits and Apache 2.0 license. See [A084481](https://oeis.org/A084481) and [A183304](https://oeis.org/A183304).
+
+[`TilingBridge.literal`](results/008-tiling-bridge/TilingBridge.lean#L2751) · [`TilingBridge.identity`](results/008-tiling-bridge/TilingBridge.lean#L2748)
+
+<a id="007"></a>
+
+## 007 · Unit-circle zeros of Kimberling’s array
+
+**Resolution** · [Paper](results/007-odd-fusion/OddFusion.pdf) · [Lean source](results/007-odd-fusion/OddFusion.lean) · [Verification report](results/007-odd-fusion/Verification.pdf)
+
+Every complex zero of every row polynomial of [A202674](https://oeis.org/A202674) has modulus one. The proof starts with the antidiagonals of the odd-number self-fusion matrix and reduces the question to a statement about pairs of geometric sums.
+
+The paper gives the formulation attributed to Peter Bala and the stronger intermediate statement.
+
+[`OddFusion.roots_on_circle`](results/007-odd-fusion/OddFusion.lean#L281) · [`OddFusion.main`](results/007-odd-fusion/OddFusion.lean#L260)
+
+<a id="006"></a>
+
+## 006 · A uniform recurrence for Hanna’s rows
+
+**Generalization** · [Paper](results/006-hanna-rows/HannaRows.pdf) · [Lean source](results/006-hanna-rows/HannaRows.lean) · [Verification report](results/006-hanna-rows/Verification.pdf)
+
+One recurrence of order five applies to every row of [A137634](https://oeis.org/A137634). In row two, the proof gives a second recurrence with quadratic coefficients for [A137637](https://oeis.org/A137637) and a differential equation for the generating function.
+
+Both recurrences hold from column five onward.
+
+[`HannaRows.main`](results/006-hanna-rows/HannaRows.lean#L384) · [`HannaRows.all_rows`](results/006-hanna-rows/HannaRows.lean#L253) · [`HannaRows.row_two`](results/006-hanna-rows/HannaRows.lean#L319)
+
+<a id="005"></a>
+
+## 005 · Hanna’s diagonal binomial sum
+
+**Resolution** · [Paper](results/005-hanna-diagonal/HannaDiagonal.pdf) · [Lean source](results/005-hanna-diagonal/HannaDiagonal.lean) · [Verification report](results/005-hanna-diagonal/Verification.pdf)
+
+The defining sum of [A137644](https://oeis.org/A137644) satisfies R. J. Mathar’s five-term recurrence. The proof checks the endpoints of a finite difference and derives a second-order differential equation for the ordinary generating function.
+
+The statement includes the four initial values $1,3,16,95$.
+
+[`HannaDiagonal.main`](results/005-hanna-diagonal/HannaDiagonal.lean#L277)
+
+<a id="004"></a>
+
+## 004 · Three-column binary arrays
+
+**Resolution** · [Paper](results/004-majority-arrays/MajorityArrays.pdf) · [Lean source](results/004-majority-arrays/MajorityArrays.lean) · [Verification report](results/004-majority-arrays/Verification.pdf)
+
+Count arrays in which each cell agrees with at most half its orthogonal neighbors. For positive heights the count is twice $a_n$, where $a_0=0$, $a_1=1$, $a_2=4$, $a_3=9$ and $a_{n+4}=2a_{n+3}+a_{n+1}$. The recurrence has minimal order three over characteristic-zero fields.
+
+The generating function and first-difference identity concern [A183304](https://oeis.org/A183304). The count supplies a premise for [008](#008).
+
+[`MajorityArrays.main`](results/004-majority-arrays/MajorityArrays.lean#L361) · [`MajorityArrays.minimal`](results/004-majority-arrays/MajorityArrays.lean#L335)
+
+<a id="003"></a>
+
+## 003 · Multiplicity in the 392 problem
+
+**Partial result** · [Paper](results/003-pell-multiplicity/Multiplicity.pdf) · [Lean source](results/003-pell-multiplicity/PellMultiplicity.lean) · [Verification report](results/003-pell-multiplicity/Verification.pdf)
+
+For any positive integer $r$, every arithmetic progression of critical indices with positive common difference contains a subprogression on which at least $r$ distinct multipliers work. There are also progressions with many multipliers where every witness has a large gap.
+
+The argument uses the obstruction from [002](#002). It leaves existence at every required index of [A260896](https://oeis.org/A260896) unresolved.
+
+[`PellMultiplicity.many_on_progressions`](results/003-pell-multiplicity/PellMultiplicity.lean#L611) · [`PellMultiplicity.many_and_large`](results/003-pell-multiplicity/PellMultiplicity.lean#L1069)
+
+<a id="002"></a>
+
+## 002 · Large gaps in the 392 problem
+
+**Partial result** · [Paper](results/002-critical-gaps/LargeGaps.pdf) · [Lean source](results/002-critical-gaps/CriticalGaps.lean) · [Verification report](results/002-critical-gaps/Verification.pdf)
+
+Given any bound, an entire arithmetic progression of critical indices forces every witness to have a larger gap $|u^2-2v^2|$. In particular, any finite set of starting pairs for the specified Pell orbits misses an entire progression.
+
+This obstructs a class of constructions for [A260896](https://oeis.org/A260896). It does not rule out witnesses from other constructions.
+
+[`CriticalGaps.unbounded_gaps`](results/002-critical-gaps/CriticalGaps.lean#L527) · [`CriticalGaps.finite_starters`](results/002-critical-gaps/CriticalGaps.lean#L588)
+
+<a id="001"></a>
+
+## 001 · Minimal recurrences for separated permutations
+
+**Generalization** · [Paper](results/001-separated-permutations/SeparatedPermutations.pdf) · [Lean source](results/001-separated-permutations/SeparatedComplete.lean) · [Verification report](results/001-separated-permutations/Verification.pdf)
+
+Count permutations of $2n+k$ consecutive integers for which adjacent differences exceed $n$ in absolute value. For every fixed $k\ge 2$, the minimal eventual constant-coefficient recurrence has order $\lceil k/2\rceil$. Its characteristic roots are $j(k-j)$ for $1\le j\le\lceil k/2\rceil$, counted with multiplicity.
+
+The formalization also treats circular permutations and ratios for the linear count.
+
+[`Separated.open_minimal`](results/001-separated-permutations/SeparatedComplete.lean#L2472) · [`Separated.open_recurrence`](results/001-separated-permutations/SeparatedComplete.lean#L2476) · [`Separated.exact_order`](results/001-separated-permutations/SeparatedComplete.lean#L3532)

@@ -2,56 +2,74 @@
 
 **Mounir Sy** · Combinatorics and number theory
 
-Ten research notes with single-file Lean proofs and verification reports. Each report identifies the formal statements, their assumptions and the scope of the verification. The collection includes partial results and reusable methods. Lean checks the stated theorems. Historical priority and independent mathematical review are separate questions.
+[![Lean verification](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml)
+`10 research notes` `10 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
 
-## Edge-magic graphs
+[Catalogue](CATALOGUE.md) · [Verification](VERIFICATION.md) · [How to cite](#citation) · [Releases](https://github.com/MounirSY4/mathematical-research/releases)
 
-[Oleg Pikhurko’s Problem 7](https://opikhurko.warwick.ac.uk/E/Pikhurko06dm.pdf#page=5) asks whether $M(n)/n^2$ converges, where $M(n)$ is the maximum number of edges in an edge-magic simple graph on $n$ vertices.
+## Featured result
 
-The proof establishes convergence and gives a supremum formula. The numerical value of the limit remains undetermined by this argument. In Lean, start with `Pikhurko.Attainable` and `Pikhurko.problem7_simpleGraph`. The key finite estimate is `Pikhurko.amplification`.
+### Convergence of the maximum edge density of edge-magic graphs
 
-[Paper](results/010-pikhurko/Pikhurko.pdf) · [Lean proof](results/010-pikhurko/Pikhurko.lean) · [Verification report](results/010-pikhurko/Verification.pdf)
+*Oleg Pikhurko, Problem 7 · [2003 preprint](https://arxiv.org/abs/math/0309029) · [2006 publication, p. 2101](https://opikhurko.warwick.ac.uk/E/Pikhurko06dm.pdf#page=5)*
 
-## Results
+An edge-magic labelling assigns the integers from $1$ to $n+m$ exactly once to the vertices and edges of a graph. Each edge and its two endpoints must have the same total label sum as every other edge.
 
-| No. | Subject | Result | Files |
-| --- | --- | --- | --- |
-| 010 | Edge-magic graphs | Convergence of the normalized maximum edge count | [Paper](results/010-pikhurko/Pikhurko.pdf) · [Lean](results/010-pikhurko/Pikhurko.lean) · [Report](results/010-pikhurko/Verification.pdf) |
-| 009 | Finite telescoping | A certificate checker that accounts for endpoint terms | [Paper](results/009-sum-certificates/SumCertificates.pdf) · [Lean](results/009-sum-certificates/SumCertificates.lean) · [Report](results/009-sum-certificates/Verification.pdf) |
-| 008 | Fault-free tilings | An identity relating A084481 and A183304 | [Paper](results/008-tiling-bridge/TilingBridge.pdf) · [Lean](results/008-tiling-bridge/TilingBridge.lean) · [Report](results/008-tiling-bridge/Verification.pdf) |
-| 007 | Odd-number fusion | Unit-circle zeros of the antidiagonal polynomials | [Paper](results/007-odd-fusion/OddFusion.pdf) · [Lean](results/007-odd-fusion/OddFusion.lean) · [Report](results/007-odd-fusion/Verification.pdf) |
-| 006 | Hanna’s array | A uniform row recurrence and a lower-degree recurrence for row two | [Paper](results/006-hanna-rows/HannaRows.pdf) · [Lean](results/006-hanna-rows/HannaRows.lean) · [Report](results/006-hanna-rows/Verification.pdf) |
-| 005 | Hanna’s diagonal | A recurrence and a differential equation for the generating function | [Paper](results/005-hanna-diagonal/HannaDiagonal.pdf) · [Lean](results/005-hanna-diagonal/HannaDiagonal.lean) · [Report](results/005-hanna-diagonal/Verification.pdf) |
-| 004 | Majority arrays | Counting three-column binary arrays and determining the minimal recurrence order | [Paper](results/004-majority-arrays/MajorityArrays.pdf) · [Lean](results/004-majority-arrays/MajorityArrays.lean) · [Report](results/004-majority-arrays/Verification.pdf) |
-| 003 | Pell multiplicity | Arbitrarily many admissible multipliers on selected progressions | [Paper](results/003-pell-multiplicity/Multiplicity.pdf) · [Lean](results/003-pell-multiplicity/PellMultiplicity.lean) · [Report](results/003-pell-multiplicity/Verification.pdf) |
-| 002 | Critical gaps | Obstructions to bounded-gap constructions in a Pell family | [Paper](results/002-critical-gaps/LargeGaps.pdf) · [Lean](results/002-critical-gaps/CriticalGaps.lean) · [Report](results/002-critical-gaps/Verification.pdf) |
-| 001 | Separated permutations | Minimal recurrences for every separation parameter $k \ge 2$ | [Paper](results/001-separated-permutations/SeparatedPermutations.pdf) · [Lean](results/001-separated-permutations/SeparatedComplete.lean) · [Report](results/001-separated-permutations/Verification.pdf) |
+Let $M(n)$ be the largest number of edges in an edge-magic simple graph on $n$ vertices. How does this maximum grow? The paper proves that
 
-Notes 002 and 003 concern [OEIS A260896](https://oeis.org/A260896). The existence question for every required index remains outside their scope. Note 008 combines the array recurrence in 004 with a [conditional proof from Open Math Agents](https://github.com/lefttosolve2/open-math-agents/pull/79615).
+$$
+\lim_{n\to\infty}\frac{M(n)}{n^2}
+= \sup_{k\ge 4}\frac{k^2+M(k^2)}{(k^2+25k)^2}.
+$$
 
-## Check a proof
+The construction amplifies a finite labelling and repairs the missing sums. The formula establishes convergence and leaves the numerical value of the limit undetermined.
 
-Install [Elan](https://github.com/leanprover/elan) and run the following commands from a terminal. The toolchain and Lake manifest pin Lean 4.33.0 and Mathlib revision `db584cd6d46c92f209a44c0f1c829460d327499d`.
+[Read the paper](results/010-pikhurko/Pikhurko.pdf) · [Inspect the Lean theorem](results/010-pikhurko/Pikhurko.lean#L2914) · [Verification report](results/010-pikhurko/Verification.pdf)
 
-```sh
-git clone https://github.com/MounirSY4/mathematical-research.git
-cd mathematical-research
-lake exe cache get
-lake env lean results/010-pikhurko/Pikhurko.lean
+## Research catalogue
+
+Each title links to the paper. The [full catalogue](CATALOGUE.md) gives the scope, principal declarations and verification report for each result.
+
+| ID | Paper | Field | Lean source |
+| :-- | :-- | :-- | :-- |
+| 010 | [Edge-magic graph density](results/010-pikhurko/Pikhurko.pdf) | Extremal graph theory | [Proof](results/010-pikhurko/Pikhurko.lean) |
+| 009 | [Finite telescoping certificates](results/009-sum-certificates/SumCertificates.pdf) | Symbolic summation | [Proof](results/009-sum-certificates/SumCertificates.lean) |
+| 008 | [Fault-free L-tetromino tilings](results/008-tiling-bridge/TilingBridge.pdf) | Enumerative combinatorics | [Proof](results/008-tiling-bridge/TilingBridge.lean) |
+| 007 | [Unit-circle zeros of Kimberling’s array](results/007-odd-fusion/OddFusion.pdf) | Polynomials | [Proof](results/007-odd-fusion/OddFusion.lean) |
+| 006 | [Hanna’s row recurrences](results/006-hanna-rows/HannaRows.pdf) | Binomial sums | [Proof](results/006-hanna-rows/HannaRows.lean) |
+| 005 | [Hanna’s diagonal recurrence](results/005-hanna-diagonal/HannaDiagonal.pdf) | Binomial sums | [Proof](results/005-hanna-diagonal/HannaDiagonal.lean) |
+| 004 | [Three-column binary arrays](results/004-majority-arrays/MajorityArrays.pdf) | Enumerative combinatorics | [Proof](results/004-majority-arrays/MajorityArrays.lean) |
+| 003 | [Multiplicity in the 392 problem](results/003-pell-multiplicity/Multiplicity.pdf) | Number theory | [Proof](results/003-pell-multiplicity/PellMultiplicity.lean) |
+| 002 | [Large gaps in the 392 problem](results/002-critical-gaps/LargeGaps.pdf) | Number theory | [Proof](results/002-critical-gaps/CriticalGaps.lean) |
+| 001 | [Separated permutations](results/001-separated-permutations/SeparatedPermutations.pdf) | Enumerative combinatorics | [Proof](results/001-separated-permutations/SeparatedComplete.lean) |
+
+## How the proofs connect
+
+Arrows show where an argument or construction enters another result. Each Lean file stands on its own with Mathlib.
+
+```mermaid
+flowchart LR
+  A["002 · Gap obstruction"] --> B["003 · Multiplicity and large gaps"]
+  C["004 · Array recurrence"] --> D["008 · Tiling identity"]
+  E["Open Math Agents · Conditional proof"] --> D
+  F["005 · Diagonal recurrence"] --> H["009 · Telescoping certificates"]
+  G["006 · Row recurrences"] --> H
+  I["Cinna Davis · Sparse differences and two-stamp constructions"] --> K["010 · Edge-magic graphs"]
+  J["Discovery Lab · Restricted additive bases"] --> K
 ```
 
-To check the full collection, run the following from the repository root after fetching the cache.
+## Verification
 
-```sh
-for proof in results/*/*.lean; do
-  lake env lean "$proof" || exit 1
-done
-```
+Each directory contains a paper, a Lean file and a verification report. The [verification guide](VERIFICATION.md) explains how to compile the proofs, inspect their axiom dependencies and replay them in a fresh kernel environment. The badge links to the latest checks on `main`.
 
-Each file prints axiom dependencies. See the individual reports for the original verification procedure and kernel replay details.
+The collection includes partial results and proof methods. Formal verification checks the Lean statements. Historical priority, the correspondence between a statement and its intended problem, and peer review require separate assessment.
+
+## Citation
+
+Cite the specific paper by author and title. Include the result ID and a link to the version you used. The [citation file](CITATION.cff) describes the collection. See the [reuse terms](LICENSE) and file-specific credits.
 
 ## Acknowledgments
 
 Mounir Sy directed this work with OpenAI Codex.
 
-The edge-magic graph proof draws on Cinna Davis’s sparse-difference and two-stamp constructions and Discovery Lab’s work on restricted additive bases. The paper gives the references. The tiling formalization retains the original contributors’ credits and Apache 2.0 license.
+The edge-magic construction draws on Cinna Davis’s [sparse-difference](https://itsdavis.com/solved-conjectures/results/erdos-819-quasi-sidon/sharp/) and [two-stamp](https://itsdavis.com/solved-conjectures/results/rohrbach-finite-bases/) constructions and Discovery Lab’s [restricted additive bases](https://github.com/yukari-C-byte/restricted-additive-2-bases). The tiling proof builds on [Open Math Agents](https://github.com/lefttosolve2/open-math-agents/pull/79615), with the original statement by @blakestone-x and the conditional proof by @nnkostov.

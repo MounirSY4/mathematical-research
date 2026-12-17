@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "For a specific result, cite the paper by title and include its result number, release tag and source URL. Use this citation for the collection."
+title: "Mathematical research"
+type: software
+authors:
+  - family-names: Sy
+    given-names: Mounir
+repository-code: "https://github.com/MounirSY4/mathematical-research"
+version: "1.0.0"
+date-released: "2026-12-17"
+keywords:
+  - combinatorics
+  - number theory
+  - Lean 4
+  - formal verification
