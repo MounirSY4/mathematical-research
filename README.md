@@ -3,11 +3,25 @@
 **Mounir Sy** · Combinatorics and number theory
 
 [![Lean verification](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml)
-`12 research notes` `12 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
+`13 research notes` `13 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
 
 [Catalogue](CATALOGUE.md) · [Verification](VERIFICATION.md) · [How to cite](#citation) · [Releases](https://github.com/MounirSY4/mathematical-research/releases)
 
 ## Featured results
+
+### Restricted additive bases in cyclic groups and directions in finite planes
+
+*Ben Green · [Prime variant after Problem 33](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=18) · Andrew Granville · [Problem 5.2 in Croot and Lev](https://ecroot.math.gatech.edu/E2S-01-11.pdf#page=18)*
+
+Choose the number of positions on a clock in advance. How few positions can we mark so that every position is a sum of two **distinct** marks? For every sufficiently large order $N$, a set $A$ of residues exists with
+
+$$
+\{x+y:x,y\in A,\ x\ne y\}=\mathbb Z/N\mathbb Z,\qquad |A|=(\sqrt{2}+o(1))\sqrt N.
+$$
+
+This includes prime orders. At order $q-1$, the construction gives points on the hyperbola $xy=1$ over a field of size $q$. Their chords realize every nonzero slope. Two extra points supply the axes. The minimum number of points determining every direction in the plane is $(\sqrt{2}+o(1))\sqrt q$ over all finite fields.
+
+[Read the paper](results/013-strict-bases/Directions.pdf) · [All orders in Lean](results/013-strict-bases/Directions.lean#L4062) · [Prime orders](results/013-strict-bases/Directions.lean#L4077) · [Finite planes](results/013-strict-bases/Directions.lean#L4219) · [Verification report](results/013-strict-bases/Verification.pdf)
 
 ### Thin additive bases in cyclic groups and directed circulants of diameter two
 
@@ -19,7 +33,7 @@ $$
 A+A=\mathbb Z/q\mathbb Z,\qquad |A|=(\sqrt{2}+o(1))\sqrt q.
 $$
 
-Counting unordered pairs shows that the constant is optimal. The same construction gives a sharp graph bound. The largest directed circulant of outdegree $d$ and diameter two has $(1/2+o(1))d^2$ vertices as $d$ grows. The prime-order variant of Green’s question remains outside this result.
+Counting unordered pairs shows that the constant is optimal. The same construction gives a sharp graph bound. The largest directed circulant of outdegree $d$ and diameter two has $(1/2+o(1))d^2$ vertices as $d$ grows. [Result 013](CATALOGUE.md#013) extends the additive result to prescribed orders.
 
 [Read the paper](results/012-green-33/Green33.pdf) · [Green 33 in Lean](results/012-green-33/Green33.lean#L2409) · [Graph theorem](results/012-green-33/Green33.lean#L2595) · [Verification report](results/012-green-33/Verification.pdf)
 
@@ -60,6 +74,7 @@ Each title links to the paper. The [full catalogue](CATALOGUE.md) gives the scop
 
 | ID | Paper | Field | Lean source |
 | :-- | :-- | :-- | :-- |
+| 013 | [Restricted cyclic bases and directions in finite planes](results/013-strict-bases/Directions.pdf) | Additive combinatorics and finite geometry | [Proof](results/013-strict-bases/Directions.lean) |
 | 012 | [Thin cyclic bases and directed circulants](results/012-green-33/Green33.pdf) | Additive combinatorics and graph theory | [Proof](results/012-green-33/Green33.lean) |
 | 011 | [Cyclic difference bases](results/011-cyclic-bases/CyclicBases.pdf) | Additive combinatorics | [Proof](results/011-cyclic-bases/CyclicBases.lean) |
 | 010 | [Edge-magic graph density](results/010-pikhurko/Pikhurko.pdf) | Extremal graph theory | [Proof](results/010-pikhurko/Pikhurko.lean) |
@@ -90,6 +105,10 @@ flowchart LR
   M["Singer difference sets"] --> L
   K --> N["012 · Thin cyclic bases and directed circulants"]
   L --> N
+  K --> O["013 · Restricted cyclic bases"]
+  L --> O
+  N --> O
+  O --> P["013 · Directions in finite planes"]
 ```
 
 ## Verification
@@ -108,4 +127,4 @@ The papers and reports use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). The Lean code an
 
 Mounir Sy directed this work with OpenAI Codex.
 
-The catalogue credits earlier work used in the [cyclic sum construction](CATALOGUE.md#012), the [edge-magic construction](CATALOGUE.md#010) and the [tiling proof](CATALOGUE.md#008).
+The catalogue credits earlier work used in the [restricted basis construction](CATALOGUE.md#013), the [cyclic sum construction](CATALOGUE.md#012), the [edge-magic construction](CATALOGUE.md#010) and the [tiling proof](CATALOGUE.md#008).

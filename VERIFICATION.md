@@ -2,14 +2,14 @@
 
 [Overview](README.md) · [Catalogue and theorem links](CATALOGUE.md) · [GitHub Actions](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml)
 
-The twelve files are independent. Two files can include the same helper declarations, so check each in its own process. The scripts use Bash, Git, standard command-line utilities and [Elan](https://github.com/leanprover/elan).
+The thirteen files are independent. Two files can include the same helper declarations, so check each in its own process. The scripts use Bash, Git, standard command-line utilities and [Elan](https://github.com/leanprover/elan).
 
-## Reproduce version 1.2.0
+## Reproduce version 1.3.0
 
-Clone the public release on macOS or Linux. Omit `--branch v1.2.0` to check the latest commit instead.
+Clone the public release on macOS or Linux. Omit `--branch v1.3.0` to check the latest commit instead.
 
 ```bash
-git clone --branch v1.2.0 https://github.com/MounirSY4/mathematical-research.git
+git clone --branch v1.3.0 https://github.com/MounirSY4/mathematical-research.git
 cd mathematical-research
 shasum -a 256 -c results/SHA256SUMS
 lean --version
@@ -22,7 +22,7 @@ On Linux, `sha256sum --check results/SHA256SUMS` also works. The cache command f
 The final command compiles every source, checks its axiom reports and runs `leanchecker --fresh` on its compiled module. It stops on failure. For this release, expect the following final line.
 
 ```text
-Passed 12 files, 1143 axiom reports and 12 fresh replays.
+Passed 13 files, 1470 axiom reports and 13 fresh replays.
 ```
 
 ## Inspect a single proof
@@ -30,15 +30,15 @@ Passed 12 files, 1143 axiom reports and 12 fresh replays.
 After fetching the cache, pass any one of the [catalogued Lean files](CATALOGUE.md) to the same command.
 
 ```bash
-lake env bash scripts/verify.sh results/012-green-33/Green33.lean
+lake env bash scripts/verify.sh results/013-strict-bases/Directions.lean
 ```
 
-The script prints a fresh directory under `.lake/checks/`. Each module has a copy of the exact Lean source, a compiled object, a `build.log` containing the axiom output, and a `replay.log`. For result 012, compare [the additive theorem](results/012-green-33/Green33.lean#L2409) with [Green’s question](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=18). The [definition of diameter](results/012-green-33/Green33.lean#L2442) and the [graph theorem](results/012-green-33/Green33.lean#L2595) give the degree formulation.
+The script prints a fresh directory under `.lake/checks/`. Each module has a copy of the exact Lean source, a compiled object, a `build.log` containing the axiom output, and a `replay.log`. For result 013, compare [the all-orders theorem](results/013-strict-bases/Directions.lean#L4062) and [the prime variant](results/013-strict-bases/Directions.lean#L4077) with [Green’s question](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=18). The [direction condition](results/013-strict-bases/Directions.lean#L4104) and [finite-field theorem](results/013-strict-bases/Directions.lean#L4219) give the geometric consequence.
 
 For a direct check without the script or fresh replay, run
 
 ```bash
-lake env lean -DwarningAsError=true results/012-green-33/Green33.lean
+lake env lean -DwarningAsError=true results/013-strict-bases/Directions.lean
 ```
 
 ## Pinned environment
@@ -54,6 +54,7 @@ The [Lake configuration](lakefile.toml) supplies Mathlib. Use the verification s
 
 | ID | Source | Reports |
 | :-- | :-- | --: |
+| 013 | [Directions.lean](results/013-strict-bases/Directions.lean) | 327 |
 | 012 | [Green33.lean](results/012-green-33/Green33.lean) | 222 |
 | 011 | [CyclicBases.lean](results/011-cyclic-bases/CyclicBases.lean) | 52 |
 | 010 | [Pikhurko.lean](results/010-pikhurko/Pikhurko.lean) | 256 |
@@ -66,7 +67,7 @@ The [Lake configuration](lakefile.toml) supplies Mathlib. Use the verification s
 | 003 | [PellMultiplicity.lean](results/003-pell-multiplicity/PellMultiplicity.lean) | 46 |
 | 002 | [CriticalGaps.lean](results/002-critical-gaps/CriticalGaps.lean) | 25 |
 | 001 | [SeparatedComplete.lean](results/001-separated-permutations/SeparatedComplete.lean) | 29 |
-| | **Total** | **1143** |
+| | **Total** | **1470** |
 
 The [script](scripts/verify.sh) treats Lean warnings as errors. It screens the source for `sorry`, `admit`, `axiom` and `native_decide`. It requires one report per explicit `#print axioms` command. Each report must list no axioms or a subset of `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -76,4 +77,4 @@ These are counts of reports. They include definitions and supporting lemmas, and
 
 [LeanChecker](https://github.com/leanprover/lean4/blob/v4.33.0/src/LeanChecker.lean) replays the module and its imports in an empty Lean environment with `--fresh`. This uses Lean’s own kernel. Reviewers still need to compare the formal definitions with the mathematical questions. Verification does not establish priority or peer review.
 
-The [workflow](.github/workflows/verify.yml) checks the [36 file hashes](results/SHA256SUMS) and runs the same script on Ubuntu with up to three concurrent processes. It runs on pushes to `main`, pull requests and manual requests. The workflow logs give a separate result for each source.
+The [workflow](.github/workflows/verify.yml) checks the [39 file hashes](results/SHA256SUMS) and runs the same script on Ubuntu with up to three concurrent processes. It runs on pushes to `main`, pull requests and manual requests. The workflow logs give a separate result for each source.
