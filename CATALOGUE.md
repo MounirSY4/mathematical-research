@@ -14,7 +14,7 @@ A **resolution** answers the particular question stated in the note. A **partial
 
 For every sufficiently large $N$, a set of $(\sqrt 2+o(1))\sqrt N$ residues modulo $N$ covers every residue as a sum of two distinct members. Counting unordered pairs gives the matching lower bound. This answers the [prime-order question following Green’s Problem 33](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=18).
 
-The proof starts with the bases of [012](#012) and controls the carry in the integer construction of [010](#010). Repeated enlargement allows a common choice of period for five neighboring targets in almost every block. Shared progressions as in [011](#011) cover the remaining exceptions.
+The main argument occupies pp. 1–5. It starts with the bases of [012](#012) and controls the carry in the integer construction of [010](#010). Section 3 explains how to choose one period for five consecutive sums in almost every block. Shared progressions as in [011](#011) cover the remaining exceptions.
 
 For a field of order $q$, applying the construction at $N=q-1$ gives the sharp leading constant $\sqrt 2$ for the minimum number of points determining all directions in the plane. Compare [Granville’s Problem 5.2 in Croot and Lev](https://ecroot.math.gatech.edu/E2S-01-11.pdf#page=18) and [Caprace and de la Harpe, pp. 38–39](https://arxiv.org/pdf/1807.04992#page=38). The paper leaves exact minima and higher dimensions open.
 
@@ -84,11 +84,11 @@ The recurrence from [004](#004) supplies the missing hypothesis of a [conditiona
 
 ## 007 · Unit-circle zeros of Kimberling’s array
 
-**Resolution** · [Paper](results/007-odd-fusion/OddFusion.pdf) · [Lean source](results/007-odd-fusion/OddFusion.lean) · [Verification report](results/007-odd-fusion/Verification.pdf)
+**Alternative proof** · [Paper](results/007-odd-fusion/OddFusion.pdf) · [Lean source](results/007-odd-fusion/OddFusion.lean) · [Verification report](results/007-odd-fusion/Verification.pdf)
 
 Every complex zero of every row polynomial of [A202674](https://oeis.org/A202674) has modulus one. The proof starts with the antidiagonals of the odd-number self-fusion matrix and reduces the question to a statement about pairs of geometric sums.
 
-The paper gives the formulation attributed to Peter Bala and the stronger intermediate statement.
+Peter Bala posed the question on 7 December 2026. [Hudi He’s proof](https://oeis.org/A202674/a202674.pdf), dated 12 December, includes a [Lean formalization](https://github.com/BBBOYRE/oeis-lean-proofs/blob/7ee52867d635dba5fd353c647720a2553eb3d89f/A202674.lean). The argument here uses a recurrence in the row index and proves a nonvanishing result for pairs of geometric sums of arbitrary degrees.
 
 [`OddFusion.roots_on_circle`](results/007-odd-fusion/OddFusion.lean#L281) · [`OddFusion.main`](results/007-odd-fusion/OddFusion.lean#L260)
 
