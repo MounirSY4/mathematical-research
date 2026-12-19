@@ -6,6 +6,22 @@ The numbers stay fixed across releases. Each entry links to the manuscript, full
 
 A **resolution** answers the particular question stated in the note. A **partial result** settles a narrower question. A **generalization** treats a family of parameters. A **method** supplies a reusable construction or checker. These labels describe scope and make no claim of priority or external review.
 
+<a id="015"></a>
+
+## 015 · The sharp difference characteristic of finite dihedral groups
+
+**Resolution** · [Paper](results/015-dihedral/Dihedral.pdf) · [Lean source](results/015-dihedral/Dihedral.lean) · [Verification report](results/015-dihedral/Verification.pdf)
+
+Write $\Delta(G)$ for the least size of $B\subseteq G$ with $BB^{-1}=G$. For $D_{2n}$ of order $2n$ we prove
+
+$$
+\sup_{n\ge1}\frac{\Delta(D_{2n})}{\sqrt{2n}}=\frac{\Delta(D_{22})}{\sqrt{22}}=\frac{8}{\sqrt{22}}.
+$$
+
+[Banakh and Gavrylkiv](https://arxiv.org/pdf/1704.02472#page=4) computed the value at order 22 and proved the proposed bound for $n\ge1\,212\,464$. This answers their Question 10 affirmatively. Two integer sets supply an interval of mixed sums and a shorter interval of differences. The [Singer construction](https://doi.org/10.1090/S0002-9947-1938-1501951-4) from [011](#011) then scales the intervals to cover every order, without requiring divisibility. The kernel checks all 24 intermediate intervals and the normalized cases at order 22.
+
+[Integer construction](results/015-dihedral/Dihedral.lean#L88) · [Transfer](results/015-dihedral/Dihedral.lean#L443) · [All orders](results/015-dihedral/Dihedral.lean#L675) · [Lower bound](results/015-dihedral/Dihedral.lean#L814) · [Supremum](results/015-dihedral/Dihedral.lean#L908)
+
 <a id="014"></a>
 
 ## 014 · Mean and maximum representation counts in cyclic bases

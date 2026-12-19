@@ -3,11 +3,19 @@
 **Mounir Sy** · Combinatorics and number theory
 
 [![Lean verification](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml)
-`14 research notes` `14 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
+`15 research notes` `15 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
 
 [Catalogue](CATALOGUE.md) · [Verification](VERIFICATION.md) · [How to cite](#citation) · [Releases](https://github.com/MounirSY4/mathematical-research/releases)
 
 ## Featured results
+
+### The sharp difference characteristic of finite dihedral groups
+
+*Banakh and Gavrylkiv · [Question 10](https://arxiv.org/pdf/1704.02472#page=4)*
+
+How many symmetries of a regular polygon suffice to express every symmetry as a quotient of two chosen ones? For the dihedral group of order $2n$, the minimum is at most $8\sqrt{n/11}$. The regular 11-gon attains equality.
+
+[Read the paper](results/015-dihedral/Dihedral.pdf) · [Supremum in Lean](results/015-dihedral/Dihedral.lean#L908) · [Prior work and scope](CATALOGUE.md#015) · [Verification report](results/015-dihedral/Verification.pdf)
 
 ### Mean and maximum representation counts in cyclic bases
 
@@ -82,6 +90,7 @@ Each title links to the paper. The [full catalogue](CATALOGUE.md) gives the scop
 
 | ID | Paper | Field | Lean source |
 | :-- | :-- | :-- | :-- |
+| 015 | [The sharp difference characteristic of finite dihedral groups](results/015-dihedral/Dihedral.pdf) | Combinatorial group theory | [Proof](results/015-dihedral/Dihedral.lean) |
 | 014 | [Mean and maximum representation counts in cyclic bases](results/014-mean-peak/MeanPeak.pdf) | Additive combinatorics | [Proof](results/014-mean-peak/MeanPeak.lean) |
 | 013 | [Restricted cyclic bases and directions in finite planes](results/013-strict-bases/Directions.pdf) | Additive combinatorics and finite geometry | [Proof](results/013-strict-bases/Directions.lean) |
 | 012 | [Thin cyclic bases and directed circulants](results/012-green-33/Green33.pdf) | Additive combinatorics and graph theory | [Proof](results/012-green-33/Green33.lean) |
@@ -120,6 +129,7 @@ flowchart LR
   O --> P["013 · Directions in finite planes"]
   O --> Q["014 · Mean and maximum representation counts"]
   L --> Q
+  L --> R["015 · Dihedral difference bases"]
 ```
 
 ## Verification
