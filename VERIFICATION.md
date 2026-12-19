@@ -2,14 +2,14 @@
 
 [Overview](README.md) · [Catalogue and theorem links](CATALOGUE.md) · [GitHub Actions](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml)
 
-The fifteen files are independent. Two files can include the same helper declarations, so check each in its own process. The scripts use Bash, Git, standard command-line utilities and [Elan](https://github.com/leanprover/elan).
+The sixteen files are independent. Two files can include the same helper declarations, so check each in its own process. The scripts use Bash, Git, standard command-line utilities and [Elan](https://github.com/leanprover/elan).
 
-## Reproduce version 1.5.0
+## Reproduce version 1.6.0
 
-Clone the public release on macOS or Linux. Omit `--branch v1.5.0` to check the latest commit instead.
+Clone the public release on macOS or Linux. Omit `--branch v1.6.0` to check the latest commit instead.
 
 ```bash
-git clone --branch v1.5.0 https://github.com/MounirSY4/mathematical-research.git
+git clone --branch v1.6.0 https://github.com/MounirSY4/mathematical-research.git
 cd mathematical-research
 shasum -a 256 -c results/SHA256SUMS
 lean --version
@@ -22,7 +22,7 @@ On Linux, `sha256sum --check results/SHA256SUMS` also works. The cache command f
 The final command compiles every source, checks its axiom reports and runs `leanchecker --fresh` on its compiled module. It stops on failure. For this release, expect the following final line.
 
 ```text
-Passed 15 files, 1974 axiom reports and 15 fresh replays.
+Passed 16 files, 2028 axiom reports and 16 fresh replays.
 ```
 
 ## Inspect a single proof
@@ -54,6 +54,7 @@ The [Lake configuration](lakefile.toml) supplies Mathlib. Use the verification s
 
 | ID | Source | Reports |
 | :-- | :-- | --: |
+| 016 | [PowerBases.lean](results/016-power-bases/PowerBases.lean) | 54 |
 | 015 | [Dihedral.lean](results/015-dihedral/Dihedral.lean) | 60 |
 | 014 | [MeanPeak.lean](results/014-mean-peak/MeanPeak.lean) | 444 |
 | 013 | [Directions.lean](results/013-strict-bases/Directions.lean) | 327 |
@@ -69,7 +70,7 @@ The [Lake configuration](lakefile.toml) supplies Mathlib. Use the verification s
 | 003 | [PellMultiplicity.lean](results/003-pell-multiplicity/PellMultiplicity.lean) | 46 |
 | 002 | [CriticalGaps.lean](results/002-critical-gaps/CriticalGaps.lean) | 25 |
 | 001 | [SeparatedComplete.lean](results/001-separated-permutations/SeparatedComplete.lean) | 29 |
-| | **Total** | **1974** |
+| | **Total** | **2028** |
 
 The [script](scripts/verify.sh) treats Lean warnings as errors. It screens the source for `sorry`, `admit`, `axiom` and `native_decide`. It requires one report per explicit `#print axioms` command. Each report must list no axioms or a subset of `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -79,4 +80,4 @@ These are counts of reports. They include definitions and supporting lemmas, and
 
 [LeanChecker](https://github.com/leanprover/lean4/blob/v4.33.0/src/LeanChecker.lean) replays the module and its imports in an empty Lean environment with `--fresh`. This uses Lean’s own kernel. Reviewers still need to compare the formal definitions with the mathematical questions. Verification does not establish priority or peer review.
 
-The [workflow](.github/workflows/verify.yml) checks the [45 file hashes](results/SHA256SUMS) and runs the same script on Ubuntu with up to three concurrent processes. It runs on pushes to `main`, pull requests and manual requests. The workflow logs give a separate result for each source.
+The [workflow](.github/workflows/verify.yml) checks the [48 file hashes](results/SHA256SUMS) and runs the same script on Ubuntu with up to three concurrent processes. It runs on pushes to `main`, pull requests and manual requests. The workflow logs give a separate result for each source.

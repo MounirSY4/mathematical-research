@@ -3,11 +3,19 @@
 **Mounir Sy** · Combinatorics and number theory
 
 [![Lean verification](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml)
-`15 research notes` `15 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
+`16 research notes` `16 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
 
 [Catalogue](CATALOGUE.md) · [Verification](VERIFICATION.md) · [How to cite](#citation) · [Releases](https://github.com/MounirSY4/mathematical-research/releases)
 
 ## Featured results
+
+### Limits for additive and difference bases in powers of finite abelian groups
+
+*Li and Yip · [Section 5, Question 2](https://arxiv.org/pdf/2509.24034#page=16)*
+
+Require every element of $G^n$ to have at least $g$ ordered representations by sums of two marks. For any nontrivial finite abelian group $G$ of square order, the minimum number of marks divided by $\sqrt{g|G|^n}$ converges for every fixed $g\ge1$. The same conclusion holds for differences. For arbitrary nontrivial finite abelian groups, we obtain separate limits along even and odd exponents.
+
+[Read the paper](results/016-power-bases/PowerBases.pdf) · [Additive limit in Lean](results/016-power-bases/PowerBases.lean#L773) · [Prior work and scope](CATALOGUE.md#016) · [Verification report](results/016-power-bases/Verification.pdf)
 
 ### The sharp difference characteristic of finite dihedral groups
 
@@ -90,6 +98,7 @@ Each title links to the paper. The [full catalogue](CATALOGUE.md) gives the scop
 
 | ID | Paper | Field | Lean source |
 | :-- | :-- | :-- | :-- |
+| 016 | [Limits for additive and difference bases in powers of finite abelian groups](results/016-power-bases/PowerBases.pdf) | Additive combinatorics | [Proof](results/016-power-bases/PowerBases.lean) |
 | 015 | [The sharp difference characteristic of finite dihedral groups](results/015-dihedral/Dihedral.pdf) | Combinatorial group theory | [Proof](results/015-dihedral/Dihedral.lean) |
 | 014 | [Mean and maximum representation counts in cyclic bases](results/014-mean-peak/MeanPeak.pdf) | Additive combinatorics | [Proof](results/014-mean-peak/MeanPeak.lean) |
 | 013 | [Restricted cyclic bases and directions in finite planes](results/013-strict-bases/Directions.pdf) | Additive combinatorics and finite geometry | [Proof](results/013-strict-bases/Directions.lean) |
@@ -130,6 +139,7 @@ flowchart LR
   O --> Q["014 · Mean and maximum representation counts"]
   L --> Q
   L --> R["015 · Dihedral difference bases"]
+  S["Complementary sets in group extensions"] --> T["016 · Bases in powers of finite groups"]
 ```
 
 ## Verification

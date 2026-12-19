@@ -6,6 +6,24 @@ The numbers stay fixed across releases. Each entry links to the manuscript, full
 
 A **resolution** answers the particular question stated in the note. A **partial result** settles a narrower question. A **generalization** treats a family of parameters. A **method** supplies a reusable construction or checker. These labels describe scope and make no claim of priority or external review.
 
+<a id="016"></a>
+
+## 016 · Limits for additive and difference bases in powers of finite abelian groups
+
+**Resolution** · [Paper](results/016-power-bases/PowerBases.pdf) · [Lean source](results/016-power-bases/PowerBases.lean) · [Verification report](results/016-power-bases/Verification.pdf)
+
+For fixed $g\ge1$, let $\nu_g(X)$ and $\eta_g(X)$ be the least sizes of subsets of $X$ representing every target at least $g$ times as an ordered sum and difference, respectively. When $G$ is a nontrivial finite abelian group of square order, both ratios
+
+$$
+\frac{\nu_g(G^n)}{\sqrt{g|G|^n}},\qquad \frac{\eta_g(G^n)}{\sqrt{g|G|^n}}
+$$
+
+converge as $n$ increases. This gives the additive analogue requested in [Li and Yip, Section 5, Question 2](https://arxiv.org/pdf/2509.24034#page=16) throughout their Theorem 1.8 class and for every other nontrivial square order. For every nontrivial finite abelian group, each ratio converges along each parity. The values of the limits and agreement between parities at nonsquare orders remain outside the result.
+
+[Schmutz and Tait](https://arxiv.org/abs/2501.11736) proved parity convergence for differences at odd prime order. [Li and Yip](https://arxiv.org/abs/2509.24034) extended the difference results under additional group hypotheses. Here, distinct labels use complementary sets. A shared set of auxiliary summands handles all repeated labels. The representation condition is a lower bound and allows high peaks.
+
+[Three layers](results/016-power-bases/PowerBases.lean#L197) · [Diagonal correction](results/016-power-bases/PowerBases.lean#L493) · [Transfer bound](results/016-power-bases/PowerBases.lean#L640) · [Additive limit](results/016-power-bases/PowerBases.lean#L773) · [Difference limit](results/016-power-bases/PowerBases.lean#L779) · [Parity limits](results/016-power-bases/PowerBases.lean#L786)
+
 <a id="015"></a>
 
 ## 015 · The sharp difference characteristic of finite dihedral groups
