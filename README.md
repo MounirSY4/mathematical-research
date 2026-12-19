@@ -3,7 +3,7 @@
 **Mounir Sy** · Combinatorics and number theory
 
 [![Lean verification](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml)
-`21 research notes` `21 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
+`22 research notes` `22 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
 
 [Catalogue](CATALOGUE.md) · [Verification](VERIFICATION.md) · [How to cite](#citation) · [Releases](https://github.com/MounirSY4/mathematical-research/releases)
 
@@ -29,7 +29,7 @@ For every $g\ge2$ one set of nonnegative integers realizes each positive differe
 
 *Structural result toward [Green’s Problem 34](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=18)*
 
-For a dense $B_2[g]$ set in $[0,N)$, at most $\lfloor\log_2 g\rfloor$ polynomially separated interior cuts can have $o(\log N)$ mutual information between quotient and remainder. This number is sharp. The moduli need no divisibility relation.
+For a dense $B_2[g]$ set in $[0,N)$, at most $\lfloor\log_2 g\rfloor$ polynomially separated interior cuts can have $o(\log N)$ mutual information between quotient and remainder. This number is sharp. The moduli need no divisibility relation. [Note 022](results/022-sum-codes/SumCodes.pdf) gives a complementary counting bound for the whole family.
 
 [Read the paper](results/018-digit-cuts/DigitCuts.pdf) · [Information bound in Lean](results/018-digit-cuts/DigitCuts.lean#L875) · [Prior work and scope](CATALOGUE.md#018) · [Verification report](results/018-digit-cuts/Verification.pdf)
 
@@ -61,6 +61,7 @@ Each title links to the paper. The [full catalogue](CATALOGUE.md) gives the scop
 
 | ID | Paper | Field | Lean source |
 | :-- | :-- | :-- | :-- |
+| 022 | [Counting sets with bounded sum representations](results/022-sum-codes/SumCodes.pdf) | Additive combinatorics | [Proof](results/022-sum-codes/SumCodes.lean) |
 | 021 | [Sidon sets in powers of the cyclic group of order nine](results/021-nine-sidon/NineSidon.pdf) | Additive combinatorics | [Proof](results/021-nine-sidon/NineSidon.lean) |
 | 020 | [A uniform lower bound for Sidon sets in abelian groups of odd order](results/020-odd-sidon/OddSidon.pdf) | Additive combinatorics | [Proof](results/020-odd-sidon/OddSidon.lean) |
 | 019 | [Dense infinite rulers with prescribed representation functions](results/019-infinite-rulers/InfiniteRulers.pdf) | Additive combinatorics | [Proof](results/019-infinite-rulers/InfiniteRulers.lean) |
@@ -113,6 +114,7 @@ flowchart LR
   U --> Y["019 · Prescribed differences and sums"]
   Z["Coset representatives and finite-field parabolas"] --> AA["020 · Sidon sets in odd-order groups"]
   AB["Witt addition and affine changes of coordinates"] --> AC["021 · Sidon sets in powers of Z/9Z"]
+  AD["Weighted sampling and equal-sum pairs"] --> AE["022 · Counting sets with bounded sum representations"]
 ```
 
 ## Verification

@@ -6,6 +6,18 @@ The numbers stay fixed across releases. Each entry links to the manuscript, full
 
 A **resolution** answers the particular question stated in the note. A **partial result** settles a narrower question. A **generalization** treats a family of parameters. A **method** supplies a reusable construction or checker. These labels describe scope and make no claim of priority or external review.
 
+<a id="022"></a>
+
+## 022 · Counting sets with bounded sum representations
+
+**Structural and counting theorem** · [Paper](results/022-sum-codes/SumCodes.pdf) · [Lean source](results/022-sum-codes/SumCodes.lean) · [Verification report](results/022-sum-codes/Verification.pdf)
+
+For each fixed integer $g\ge 1$, the number of subsets of $[0,N)$ with at most $g$ unordered representations of each sum, including doubles, is $\exp(\Theta_g(\sqrt N))$. A small subset of each admissible set determines a smaller set of possible locations. Iterating this reduction gives the upper bound.
+
+This gives a counting result toward [Green’s Problem 34](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=18). The algebraic structure of near-extremal sets remains open. For $g=1$, [Saxton and Thomason, Theorem 2.11](https://arxiv.org/pdf/1204.6595#page=9) give stronger constants. The argument uses conditional sampling as in [Campos and Samotij](https://arxiv.org/abs/2408.06617) and a weighted estimate for blocks of equal-sum pairs.
+
+[Family](results/022-sum-codes/SumCodes.lean#L1082) · [Encoding theorem](results/022-sum-codes/SumCodes.lean#L855) · [Explicit bounds](results/022-sum-codes/SumCodes.lean#L1223) · [Combined theorem](results/022-sum-codes/SumCodes.lean#L1244)
+
 <a id="021"></a>
 
 ## 021 · Sidon sets in powers of the cyclic group of order nine
