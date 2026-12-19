@@ -6,6 +6,18 @@ The numbers stay fixed across releases. Each entry links to the manuscript, full
 
 A **resolution** answers the particular question stated in the note. A **partial result** settles a narrower question. A **generalization** treats a family of parameters. A **method** supplies a reusable construction or checker. These labels describe scope and make no claim of priority or external review.
 
+<a id="014"></a>
+
+## 014 · Mean and maximum representation counts in cyclic bases
+
+**Resolution** · [Paper](results/014-mean-peak/MeanPeak.pdf) · [Lean source](results/014-mean-peak/MeanPeak.lean) · [Verification report](results/014-mean-peak/Verification.pdf)
+
+Let $\ell_m$ be the minimum mean number of ordered representations of a residue as a sum from a basis of the cyclic group of order $m$. Let $K_m$ be the smallest size among bases minimizing the maximum count. We prove $\ell_m\to2$ and $K_m^2>m\ell_m$ for every sufficiently large $m$. In any sequence of bases whose means tend to two, the maximum tends to infinity. This answers [Ding–Zhao Conjectures 3.3 and 3.5](https://arxiv.org/pdf/2307.12311v6#page=6) in the negative. Section 4 gives a necessary condition for a violation of 3.4, which remains open here.
+
+The circulants of [Bevan, Erskine and Lewis, Theorem 10(a)](https://arxiv.org/pdf/1506.04962#page=9) already imply $\liminf\ell_m\le8/3$. The limit over all orders follows from [013](#013). The separation uses [Vajpeyi’s energy argument](https://doi.org/10.5281/zenodo.24442355) and a direct uniform bound. The parallel difference limit follows from [011](#011). The Lean file adapts the plane argument from [Asaka-Astronage](https://github.com/Asaka-Astronage/erdos-logarithmic-representations).
+
+[`MeanPeak.ell_limit`](results/014-mean-peak/MeanPeak.lean#L5733) · [Peak divergence](results/014-mean-peak/MeanPeak.lean#L5795) · [Strict inequality](results/014-mean-peak/MeanPeak.lean#L5824) · [Necessary condition for 3.4](results/014-mean-peak/MeanPeak.lean#L5925)
+
 <a id="013"></a>
 
 ## 013 · Restricted additive bases in cyclic groups and directions in finite planes

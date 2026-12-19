@@ -3,11 +3,19 @@
 **Mounir Sy** · Combinatorics and number theory
 
 [![Lean verification](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml)
-`13 research notes` `13 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
+`14 research notes` `14 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
 
 [Catalogue](CATALOGUE.md) · [Verification](VERIFICATION.md) · [How to cite](#citation) · [Releases](https://github.com/MounirSY4/mathematical-research/releases)
 
 ## Featured results
+
+### Mean and maximum representation counts in cyclic bases
+
+*Ding and Zhao · [Conjectures 3.3 and 3.5](https://arxiv.org/pdf/2307.12311v6#page=6)*
+
+Can one additive basis minimize both the average and the largest number of ways to represent a residue? For every sufficiently large cyclic group the answer is **no**. The minimum mean tends to two, counting ordered pairs. Along any sequence of bases approaching that mean, the maximum tends to infinity. Other bases keep the maximum bounded.
+
+[Read the paper](results/014-mean-peak/MeanPeak.pdf) · [Separation in Lean](results/014-mean-peak/MeanPeak.lean#L5824) · [Prior work and scope](CATALOGUE.md#014) · [Verification report](results/014-mean-peak/Verification.pdf)
 
 ### Restricted additive bases in cyclic groups and directions in finite planes
 
@@ -74,6 +82,7 @@ Each title links to the paper. The [full catalogue](CATALOGUE.md) gives the scop
 
 | ID | Paper | Field | Lean source |
 | :-- | :-- | :-- | :-- |
+| 014 | [Mean and maximum representation counts in cyclic bases](results/014-mean-peak/MeanPeak.pdf) | Additive combinatorics | [Proof](results/014-mean-peak/MeanPeak.lean) |
 | 013 | [Restricted cyclic bases and directions in finite planes](results/013-strict-bases/Directions.pdf) | Additive combinatorics and finite geometry | [Proof](results/013-strict-bases/Directions.lean) |
 | 012 | [Thin cyclic bases and directed circulants](results/012-green-33/Green33.pdf) | Additive combinatorics and graph theory | [Proof](results/012-green-33/Green33.lean) |
 | 011 | [Cyclic difference bases](results/011-cyclic-bases/CyclicBases.pdf) | Additive combinatorics | [Proof](results/011-cyclic-bases/CyclicBases.lean) |
@@ -109,6 +118,8 @@ flowchart LR
   L --> O
   N --> O
   O --> P["013 · Directions in finite planes"]
+  O --> Q["014 · Mean and maximum representation counts"]
+  L --> Q
 ```
 
 ## Verification

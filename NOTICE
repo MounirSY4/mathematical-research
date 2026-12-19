@@ -8,3 +8,9 @@ The Lean file for result 008 adapts material from Open Math Agents,
 https://github.com/lefttosolve2/open-math-agents/pull/79615.
 Original statement by @blakestone-x and conditional proof by @nnkostov.
 TilingBridge.lean describes the modifications and includes the license.
+
+The Lean file for result 014 adapts the three-parabola row, line bound
+and counting definitions from Asaka-Astronage, Apache License 2.0.
+https://github.com/Asaka-Astronage/erdos-logarithmic-representations
+Revision 1255b77afe71f5fd83797b301e6c0fa810f2e3e7. MeanPeak.lean
+describes the changes and includes the license.
