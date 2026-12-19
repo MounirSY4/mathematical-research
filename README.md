@@ -3,11 +3,19 @@
 **Mounir Sy** · Combinatorics and number theory
 
 [![Lean verification](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml)
-`19 research notes` `19 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
+`20 research notes` `20 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
 
 [Catalogue](CATALOGUE.md) · [Verification](VERIFICATION.md) · [How to cite](#citation) · [Releases](https://github.com/MounirSY4/mathematical-research/releases)
 
 ## Featured results
+
+### A uniform lower bound for Sidon sets in abelian groups of odd order
+
+*A bound toward [Babai’s conjecture](https://arxiv.org/pdf/1705.07444v2#page=181) and the group question after [Green’s Problem 31](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=17)*
+
+Every finite abelian group of odd order $n$ contains a Sidon set of size at least $n^{9/25}/8$, uniformly in its rank. The exponent improves on the classical $1/3$ on this class. The conjectured exponent is $1/2$.
+
+[Read the paper](results/020-odd-sidon/OddSidon.pdf) · [Odd-order theorem in Lean](results/020-odd-sidon/OddSidon.lean#L828) · [Prior work and scope](CATALOGUE.md#020) · [Verification report](results/020-odd-sidon/Verification.pdf)
 
 ### Dense infinite rulers with prescribed representation functions
 
@@ -33,30 +41,6 @@ For every sufficiently large prime $p$ there is a Sidon set of $k=p-1$ integers 
 
 [Read the paper](results/017-sidon-gaps/SmallGaps.pdf) · [Main theorem in Lean](results/017-sidon-gaps/SmallGaps.lean#L3089) · [Prior work and scope](CATALOGUE.md#017) · [Verification report](results/017-sidon-gaps/Verification.pdf)
 
-### Limits for additive and difference bases in powers of finite abelian groups
-
-*Li and Yip · [Section 5, Question 2](https://arxiv.org/pdf/2509.24034#page=16)*
-
-Require every element of $G^n$ to have at least $g$ ordered representations by sums of two marks. For any nontrivial finite abelian group $G$ of square order, the minimum number of marks divided by $\sqrt{g|G|^n}$ converges for every fixed $g\ge1$. The same conclusion holds for differences. For arbitrary nontrivial finite abelian groups, we obtain separate limits along even and odd exponents.
-
-[Read the paper](results/016-power-bases/PowerBases.pdf) · [Additive limit in Lean](results/016-power-bases/PowerBases.lean#L773) · [Prior work and scope](CATALOGUE.md#016) · [Verification report](results/016-power-bases/Verification.pdf)
-
-### The sharp difference characteristic of finite dihedral groups
-
-*Banakh and Gavrylkiv · [Question 10](https://arxiv.org/pdf/1704.02472#page=4)*
-
-How many symmetries of a regular polygon suffice to express every symmetry as a quotient of two chosen ones? For the dihedral group of order $2n$, the minimum is at most $8\sqrt{n/11}$. The regular 11-gon attains equality.
-
-[Read the paper](results/015-dihedral/Dihedral.pdf) · [Supremum in Lean](results/015-dihedral/Dihedral.lean#L908) · [Prior work and scope](CATALOGUE.md#015) · [Verification report](results/015-dihedral/Verification.pdf)
-
-### Mean and maximum representation counts in cyclic bases
-
-*Ding and Zhao · [Conjectures 3.3 and 3.5](https://arxiv.org/pdf/2307.12311v6#page=6)*
-
-Can one additive basis minimize both the average and the largest number of ways to represent a residue? For every sufficiently large cyclic group the answer is **no**. The minimum mean tends to two, counting ordered pairs. Along any sequence of bases approaching that mean, the maximum tends to infinity. Other bases keep the maximum bounded.
-
-[Read the paper](results/014-mean-peak/MeanPeak.pdf) · [Separation in Lean](results/014-mean-peak/MeanPeak.lean#L5824) · [Prior work and scope](CATALOGUE.md#014) · [Verification report](results/014-mean-peak/Verification.pdf)
-
 ### Restricted additive bases in cyclic groups and directions in finite planes
 
 *Ben Green · [Prime variant after Problem 33](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=18) · Andrew Granville · [Problem 5.2 in Croot and Lev](https://ecroot.math.gatech.edu/E2S-01-11.pdf#page=18)*
@@ -71,57 +55,13 @@ This includes prime orders. At order $q-1$, the construction gives points on the
 
 [Read the paper](results/013-strict-bases/Directions.pdf) · [All orders in Lean](results/013-strict-bases/Directions.lean#L4062) · [Prime orders](results/013-strict-bases/Directions.lean#L4077) · [Finite planes](results/013-strict-bases/Directions.lean#L4219) · [Verification report](results/013-strict-bases/Verification.pdf)
 
-### Thin additive bases in cyclic groups and directed circulants of diameter two
-
-*Ben Green · [100 Open Problems, Problem 33](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=18)*
-
-How few marks on a clock can generate every position by adding two marked positions? A mark can be used twice. For arbitrarily large orders $q$, there are sets $A$ with
-
-$$
-A+A=\mathbb Z/q\mathbb Z,\qquad |A|=(\sqrt{2}+o(1))\sqrt q.
-$$
-
-Counting unordered pairs shows that the constant is optimal. The same construction gives a sharp graph bound. The largest directed circulant of outdegree $d$ and diameter two has $(1/2+o(1))d^2$ vertices as $d$ grows. [Result 013](CATALOGUE.md#013) extends the additive result to prescribed orders.
-
-[Read the paper](results/012-green-33/Green33.pdf) · [Green 33 in Lean](results/012-green-33/Green33.lean#L2409) · [Graph theorem](results/012-green-33/Green33.lean#L2595) · [Verification report](results/012-green-33/Verification.pdf)
-
-### Difference bases in cyclic groups of arbitrary order
-
-*Banakh and Gavrylkiv · [Problem 4.20 and its consequences](https://arxiv.org/pdf/1702.02631v6#page=10) · 2017*
-
-How many marks on a circle of $N$ equally spaced positions suffice to realize every displacement as a difference of two marks? If $\Delta(C_N)$ is the minimum, then
-
-$$
-\lim_{N\to\infty} \frac{\Delta(C_N)}{\sqrt N}=1.
-$$
-
-The proof compares two integer representatives of each displacement. In most blocks, signed division absorbs the carry caused by changing the modulus. One shared set of extra marks covers the exceptional blocks.
-
-[Read the paper](results/011-cyclic-bases/CyclicBases.pdf) · [Inspect the Lean theorem](results/011-cyclic-bases/CyclicBases.lean#L927) · [Verification report](results/011-cyclic-bases/Verification.pdf)
-
-### Convergence of the maximum edge density of edge-magic graphs
-
-*Oleg Pikhurko, Problem 7 · [2003 preprint](https://arxiv.org/abs/math/0309029) · [2006 publication, p. 2101](https://opikhurko.warwick.ac.uk/E/Pikhurko06dm.pdf#page=5)*
-
-An edge-magic labelling assigns the integers from $1$ to $n+m$ exactly once to the vertices and edges of a graph. Each edge and its two endpoints must have the same total label sum as every other edge.
-
-Let $M(n)$ be the largest number of edges in an edge-magic simple graph on $n$ vertices. How does this maximum grow? The paper proves that
-
-$$
-\lim_{n\to\infty}\frac{M(n)}{n^2}
-= \sup_{k\in\mathbb{N},\ k\ge 4}\frac{k^2+M(k^2)}{(k^2+25k)^2}.
-$$
-
-The construction amplifies a finite labelling and repairs the missing sums. The formula establishes convergence and leaves the numerical value of the limit undetermined.
-
-[Read the paper](results/010-pikhurko/Pikhurko.pdf) · [Inspect the Lean theorem](results/010-pikhurko/Pikhurko.lean#L2914) · [Verification report](results/010-pikhurko/Verification.pdf)
-
 ## Research catalogue
 
 Each title links to the paper. The [full catalogue](CATALOGUE.md) gives the scope, principal declarations and verification report for each result.
 
 | ID | Paper | Field | Lean source |
 | :-- | :-- | :-- | :-- |
+| 020 | [A uniform lower bound for Sidon sets in abelian groups of odd order](results/020-odd-sidon/OddSidon.pdf) | Additive combinatorics | [Proof](results/020-odd-sidon/OddSidon.lean) |
 | 019 | [Dense infinite rulers with prescribed representation functions](results/019-infinite-rulers/InfiniteRulers.pdf) | Additive combinatorics | [Proof](results/019-infinite-rulers/InfiniteRulers.lean) |
 | 018 | [Digit cuts in dense sets with bounded representation functions](results/018-digit-cuts/DigitCuts.pdf) | Additive combinatorics | [Proof](results/018-digit-cuts/DigitCuts.lean) |
 | 017 | [Dense Sidon sets with small maximum gap](results/017-sidon-gaps/SmallGaps.pdf) | Additive combinatorics | [Proof](results/017-sidon-gaps/SmallGaps.lean) |
@@ -170,6 +110,7 @@ flowchart LR
   U["Ruzsa sets and plane curves"] --> V["017 · Small gaps in dense Sidon sets"]
   W["Shared offsets in disjoint translates"] --> X["018 · Information in digit cuts"]
   U --> Y["019 · Prescribed differences and sums"]
+  Z["Coset representatives and finite-field parabolas"] --> AA["020 · Sidon sets in odd-order groups"]
 ```
 
 ## Verification

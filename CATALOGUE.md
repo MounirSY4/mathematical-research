@@ -6,6 +6,20 @@ The numbers stay fixed across releases. Each entry links to the manuscript, full
 
 A **resolution** answers the particular question stated in the note. A **partial result** settles a narrower question. A **generalization** treats a family of parameters. A **method** supplies a reusable construction or checker. These labels describe scope and make no claim of priority or external review.
 
+<a id="020"></a>
+
+## 020 · A uniform lower bound for Sidon sets in abelian groups of odd order
+
+**Improved bound** · [Paper](results/020-odd-sidon/OddSidon.pdf) · [Lean source](results/020-odd-sidon/OddSidon.lean) · [Verification report](results/020-odd-sidon/Verification.pdf)
+
+Every finite abelian group of odd order $n$ contains a Sidon set $S$ satisfying $n^9\le(8|S|)^{25}$. Thus $|S|\ge n^{9/25}/8$. All sums, including doubles, are unique up to order.
+
+For an elementary abelian subgroup $U$ of odd characteristic $p$, a Sidon set $B$ in the quotient lifts to a Sidon set in the group with $|U||B|\le p^2|S|^2$. A product inequality combines two iterations of this bound with a mixed-radix interval construction. The subgroup needs no complement.
+
+This improves the exponent in [Babai and Sós, Theorem 4.2](https://doi.org/10.1016/S0195-6698%2885%2980001-9) on the odd-order class. [Bajnok, Conjecture C.29 and Problem C.30](https://arxiv.org/pdf/1705.07444v2#page=181) records Babai’s square-root target, also related to the question following [Green’s Problem 31](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=17). This does not settle the conjecture or improve the interval bounds in Problem 31.
+
+[Sidon definition](results/020-odd-sidon/OddSidon.lean#L46) · [Interval construction](results/020-odd-sidon/OddSidon.lean#L344) · [Three estimates](results/020-odd-sidon/OddSidon.lean#L783) · [Uniform bound](results/020-odd-sidon/OddSidon.lean#L828) · [Quotient lemma](results/020-odd-sidon/OddSidon.lean#L877)
+
 <a id="019"></a>
 
 ## 019 · Dense infinite rulers with prescribed representation functions
