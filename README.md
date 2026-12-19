@@ -3,7 +3,7 @@
 **Mounir Sy** · Combinatorics and number theory
 
 [![Lean verification](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml)
-`23 research notes` `23 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
+`24 research notes` `24 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
 
 [Catalogue](CATALOGUE.md) · [Verification](VERIFICATION.md) · [How to cite](#citation) · [Releases](https://github.com/MounirSY4/mathematical-research/releases)
 
@@ -37,7 +37,7 @@ For every $g\ge2$ one set of nonnegative integers realizes each positive differe
 
 *Structural result toward [Green’s Problem 34](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=18)*
 
-For a dense $B_2[g]$ set in $[0,N)$, at most $\lfloor\log_2 g\rfloor$ polynomially separated interior cuts can have $o(\log N)$ mutual information between quotient and remainder. This number is sharp. The moduli need no divisibility relation. [Note 022](results/022-sum-codes/SumCodes.pdf) gives a complementary counting bound for the whole family.
+For a dense $B_2[g]$ set in $[0,N)$, at most $\lfloor\log_2 g\rfloor$ polynomially separated interior cuts can have $o(\log N)$ mutual information between quotient and remainder. This number is sharp. The moduli need no divisibility relation. [Note 022](results/022-sum-codes/SumCodes.pdf) gives a complementary counting bound for the whole family. [Note 024](results/024-triple-sums/TripleSums.pdf) bounds the number of values needed to determine a map preserving triple-sum equalities.
 
 [Read the paper](results/018-digit-cuts/DigitCuts.pdf) · [Information bound in Lean](results/018-digit-cuts/DigitCuts.lean#L875) · [Prior work and scope](CATALOGUE.md#018) · [Verification report](results/018-digit-cuts/Verification.pdf)
 
@@ -69,6 +69,7 @@ Each title links to the paper. The [full catalogue](CATALOGUE.md) gives the scop
 
 | ID | Paper | Field | Lean source |
 | :-- | :-- | :-- | :-- |
+| 024 | [Triple-sum relations in dense Sidon sets](results/024-triple-sums/TripleSums.pdf) | Additive combinatorics | [Proof](results/024-triple-sums/TripleSums.lean) |
 | 023 | [An integrality correction for finite Sidon sets](results/023-sidon-correction/SidonCorrection.pdf) | Additive combinatorics | [Proof](results/023-sidon-correction/SidonCorrection.lean) |
 | 022 | [Counting sets with bounded sum representations](results/022-sum-codes/SumCodes.pdf) | Additive combinatorics | [Proof](results/022-sum-codes/SumCodes.lean) |
 | 021 | [Sidon sets in powers of the cyclic group of order nine](results/021-nine-sidon/NineSidon.pdf) | Additive combinatorics | [Proof](results/021-nine-sidon/NineSidon.lean) |
@@ -125,6 +126,8 @@ flowchart LR
   AB["Witt addition and affine changes of coordinates"] --> AC["021 · Sidon sets in powers of Z/9Z"]
   AD["Weighted sampling and equal-sum pairs"] --> AE["022 · Counting sets with bounded sum representations"]
   AF["Umaru’s window estimates and integral counts"] --> AG["023 · Finite Sidon bound"]
+  AE -->|Sidon construction| AH["024 · Triple-sum relations"]
+  AI["Dimension bound from translates"] --> AH
 ```
 
 ## Verification

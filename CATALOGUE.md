@@ -6,6 +6,18 @@ The numbers stay fixed across releases. Each entry links to the manuscript, full
 
 A **resolution** answers the particular question stated in the note. A **partial result** settles a narrower question. A **generalization** treats a family of parameters. A **method** supplies a reusable construction or checker. These labels describe scope and make no claim of priority or external review.
 
+<a id="024"></a>
+
+## 024 · Triple-sum relations in dense Sidon sets
+
+**Structural theorem** · [Paper](results/024-triple-sums/TripleSums.pdf) · [Lean source](results/024-triple-sums/TripleSums.lean) · [Verification report](results/024-triple-sums/Verification.pdf)
+
+For any nonempty finite $A$ of nonnegative integers, real-valued maps preserving equalities of triple sums are determined by their values on a common subset of size at most $1+9|3A|/|2A|$. If $A\subseteq[0,N)$ has at most $g$ unordered representations per sum and $N\le D|A|^2$, then $1+54gD$ values suffice. On a Sidon set every real-valued map preserves equalities of pair sums.
+
+This answers a structural question in the setting of [Green’s Problem 34](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=18). Each fixed domain yields polynomially many images in the interval for fixed $g,D$. Along $N=2p^2$ for odd primes $p$, exponentially many domains in $p$ are necessary to cover the class with $g=1,D=8$ by these maps. The result leaves open a classification by algebraic constructions.
+
+[Dimension](results/024-triple-sums/TripleSums.lean#L209) · [Determination](results/024-triple-sums/TripleSums.lean#L292) · [Dense sets](results/024-triple-sums/TripleSums.lean#L317) · [Covering bound](results/024-triple-sums/TripleSums.lean#L391) · [Prime examples](results/024-triple-sums/TripleSums.lean#L526)
+
 <a id="023"></a>
 
 ## 023 · An integrality correction for finite Sidon sets
