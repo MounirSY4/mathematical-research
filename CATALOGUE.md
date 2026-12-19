@@ -6,6 +6,18 @@ The numbers stay fixed across releases. Each entry links to the manuscript, full
 
 A **resolution** answers the particular question stated in the note. A **partial result** settles a narrower question. A **generalization** treats a family of parameters. A **method** supplies a reusable construction or checker. These labels describe scope and make no claim of priority or external review.
 
+<a id="017"></a>
+
+## 017 · Dense Sidon sets with small maximum gap
+
+**Resolution** · [Paper](results/017-sidon-gaps/SmallGaps.pdf) · [Lean source](results/017-sidon-gaps/SmallGaps.lean) · [Verification report](results/017-sidon-gaps/Verification.pdf)
+
+For every $\varepsilon>0$ and every sufficiently large prime $p$, one can place $k=p-1$ marks in $[0,k^2)$ so that all positive differences are distinct and every pair of consecutive marks is less than $\varepsilon k^{3/2}$ apart. This contradicts [Carter, O’Bryant and Tao, Conjecture 7.4](https://arxiv.org/pdf/2610.36207v2#page=26) for $\gamma=1$ and $b=0$. The result does not address a prescribed positive saving $bk^{3/2}$ in diameter.
+
+We choose a unit dilation of [Ruzsa’s modular set](https://doi.org/10.4064/aa-65-3-259-282) using a fourth moment at prime multiples of frequencies. The proof includes a plane curve point estimate by Stepanov’s method. [Shakan](https://blog.georgeshakan.com/a-large-gap-in-a-dilate-of-a-set/) suggested a stronger bound for all dilations in 2020. The result here is existential in the dilation.
+
+[Plane curves](results/017-sidon-gaps/SmallGaps.lean#L905) · [Fourth moment](results/017-sidon-gaps/SmallGaps.lean#L1904) · [Unit dilation](results/017-sidon-gaps/SmallGaps.lean#L2328) · [Consecutive gaps](results/017-sidon-gaps/SmallGaps.lean#L2944) · [Prime orders](results/017-sidon-gaps/SmallGaps.lean#L3089) · [No positive constant](results/017-sidon-gaps/SmallGaps.lean#L3111)
+
 <a id="016"></a>
 
 ## 016 · Limits for additive and difference bases in powers of finite abelian groups
