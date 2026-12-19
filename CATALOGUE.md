@@ -6,6 +6,20 @@ The numbers stay fixed across releases. Each entry links to the manuscript, full
 
 A **resolution** answers the particular question stated in the note. A **partial result** settles a narrower question. A **generalization** treats a family of parameters. A **method** supplies a reusable construction or checker. These labels describe scope and make no claim of priority or external review.
 
+<a id="021"></a>
+
+## 021 · Sidon sets in powers of the cyclic group of order nine
+
+**Exact case and uniform family bound** · [Paper](results/021-nine-sidon/NineSidon.pdf) · [Lean source](results/021-nine-sidon/NineSidon.lean) · [Verification report](results/021-nine-sidon/Verification.pdf)
+
+Write $G_k=(\mathbb Z/9\mathbb Z)^k$ and let $\sigma(G)$ be the largest size of a set whose two-term sums determine the unordered pair, including doubles. For all $k\ge 0$ we prove $(3^k+1)/2\le\sigma(G_k)\le 3^k$. In dimension two, $\sigma(G_2)=8$.
+
+[Bajnok](https://arxiv.org/pdf/1705.07444v2#page=180) gives eight points on p. 156 in the discussion of Problem C.23. We exclude nine by an affine normalization and eight finite searches checked by the Lean kernel. This settles the case $(9,2)$, leaving the general classification open.
+
+In arbitrary dimension, length-two Witt addition recovers an unordered pair from its sum except at zero. Choosing one element from each pair of opposites gives the square-root scale in [Babai’s conjecture, C.29](https://arxiv.org/pdf/1705.07444v2#page=181) for these groups. For general abelian groups of odd order, see [020](#020). The finite-group question occurs in the comments after [Green’s Problem 31](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=17). The interval bounds in that problem are unchanged.
+
+[Sidon condition](results/021-nine-sidon/NineSidon.lean#L38) · [Construction](results/021-nine-sidon/NineSidon.lean#L223) · [Search completeness](results/021-nine-sidon/NineSidon.lean#L391) · [Exact maximum](results/021-nine-sidon/NineSidon.lean#L695) · [Combined theorem](results/021-nine-sidon/NineSidon.lean#L727)
+
 <a id="020"></a>
 
 ## 020 · A uniform lower bound for Sidon sets in abelian groups of odd order

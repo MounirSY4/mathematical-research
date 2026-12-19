@@ -3,7 +3,7 @@
 **Mounir Sy** · Combinatorics and number theory
 
 [![Lean verification](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml)
-`20 research notes` `20 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
+`21 research notes` `21 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
 
 [Catalogue](CATALOGUE.md) · [Verification](VERIFICATION.md) · [How to cite](#citation) · [Releases](https://github.com/MounirSY4/mathematical-research/releases)
 
@@ -13,7 +13,7 @@
 
 *A bound toward [Babai’s conjecture](https://arxiv.org/pdf/1705.07444v2#page=181) and the group question after [Green’s Problem 31](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=17)*
 
-Every finite abelian group of odd order $n$ contains a Sidon set of size at least $n^{9/25}/8$, uniformly in its rank. The exponent improves on the classical $1/3$ on this class. The conjectured exponent is $1/2$.
+Every finite abelian group of odd order $n$ contains a Sidon set of size at least $n^{9/25}/8$, uniformly in its rank. The exponent improves on the classical $1/3$ on this class. The conjectured exponent is $1/2$. For powers of the cyclic group of order nine, [note 021](results/021-nine-sidon/NineSidon.pdf) reaches this scale and gives the exact maximum in dimension two.
 
 [Read the paper](results/020-odd-sidon/OddSidon.pdf) · [Odd-order theorem in Lean](results/020-odd-sidon/OddSidon.lean#L828) · [Prior work and scope](CATALOGUE.md#020) · [Verification report](results/020-odd-sidon/Verification.pdf)
 
@@ -61,6 +61,7 @@ Each title links to the paper. The [full catalogue](CATALOGUE.md) gives the scop
 
 | ID | Paper | Field | Lean source |
 | :-- | :-- | :-- | :-- |
+| 021 | [Sidon sets in powers of the cyclic group of order nine](results/021-nine-sidon/NineSidon.pdf) | Additive combinatorics | [Proof](results/021-nine-sidon/NineSidon.lean) |
 | 020 | [A uniform lower bound for Sidon sets in abelian groups of odd order](results/020-odd-sidon/OddSidon.pdf) | Additive combinatorics | [Proof](results/020-odd-sidon/OddSidon.lean) |
 | 019 | [Dense infinite rulers with prescribed representation functions](results/019-infinite-rulers/InfiniteRulers.pdf) | Additive combinatorics | [Proof](results/019-infinite-rulers/InfiniteRulers.lean) |
 | 018 | [Digit cuts in dense sets with bounded representation functions](results/018-digit-cuts/DigitCuts.pdf) | Additive combinatorics | [Proof](results/018-digit-cuts/DigitCuts.lean) |
@@ -111,6 +112,7 @@ flowchart LR
   W["Shared offsets in disjoint translates"] --> X["018 · Information in digit cuts"]
   U --> Y["019 · Prescribed differences and sums"]
   Z["Coset representatives and finite-field parabolas"] --> AA["020 · Sidon sets in odd-order groups"]
+  AB["Witt addition and affine changes of coordinates"] --> AC["021 · Sidon sets in powers of Z/9Z"]
 ```
 
 ## Verification
