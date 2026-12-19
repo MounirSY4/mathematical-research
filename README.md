@@ -3,11 +3,19 @@
 **Mounir Sy** · Combinatorics and number theory
 
 [![Lean verification](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml)
-`22 research notes` `22 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
+`23 research notes` `23 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
 
 [Catalogue](CATALOGUE.md) · [Verification](VERIFICATION.md) · [How to cite](#citation) · [Releases](https://github.com/MounirSY4/mathematical-research/releases)
 
 ## Featured results
+
+### An integrality correction for finite Sidon sets
+
+*Upper bound in [Green’s Problem 31](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=17)*
+
+For all $N\ge 10^{16}$ the maximum size of a Sidon subset of $\{1,\ldots,N\}$ is at most $\sqrt N+(2\sqrt2/3)N^{1/4}+5/12$. The previous [explicit estimate of Nakamoto Umaru](https://doi.org/10.5281/zenodo.24852846) has $4/9$ in the last term and applies from $10^7$. The saving of $1/36$ lowers the integer upper bound by one whenever $N=(72j^2)^2+81j^2$ with $j\ge10^4$.
+
+[Read the paper](results/023-sidon-correction/SidonCorrection.pdf) · [Bound in Lean](results/023-sidon-correction/SidonCorrection.lean#L4211) · [Strict comparison](results/023-sidon-correction/SidonCorrection.lean#L4283) · [Verification report](results/023-sidon-correction/Verification.pdf)
 
 ### A uniform lower bound for Sidon sets in abelian groups of odd order
 
@@ -61,6 +69,7 @@ Each title links to the paper. The [full catalogue](CATALOGUE.md) gives the scop
 
 | ID | Paper | Field | Lean source |
 | :-- | :-- | :-- | :-- |
+| 023 | [An integrality correction for finite Sidon sets](results/023-sidon-correction/SidonCorrection.pdf) | Additive combinatorics | [Proof](results/023-sidon-correction/SidonCorrection.lean) |
 | 022 | [Counting sets with bounded sum representations](results/022-sum-codes/SumCodes.pdf) | Additive combinatorics | [Proof](results/022-sum-codes/SumCodes.lean) |
 | 021 | [Sidon sets in powers of the cyclic group of order nine](results/021-nine-sidon/NineSidon.pdf) | Additive combinatorics | [Proof](results/021-nine-sidon/NineSidon.lean) |
 | 020 | [A uniform lower bound for Sidon sets in abelian groups of odd order](results/020-odd-sidon/OddSidon.pdf) | Additive combinatorics | [Proof](results/020-odd-sidon/OddSidon.lean) |
@@ -115,6 +124,7 @@ flowchart LR
   Z["Coset representatives and finite-field parabolas"] --> AA["020 · Sidon sets in odd-order groups"]
   AB["Witt addition and affine changes of coordinates"] --> AC["021 · Sidon sets in powers of Z/9Z"]
   AD["Weighted sampling and equal-sum pairs"] --> AE["022 · Counting sets with bounded sum representations"]
+  AF["Umaru’s window estimates and integral counts"] --> AG["023 · Finite Sidon bound"]
 ```
 
 ## Verification

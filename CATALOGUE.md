@@ -6,6 +6,20 @@ The numbers stay fixed across releases. Each entry links to the manuscript, full
 
 A **resolution** answers the particular question stated in the note. A **partial result** settles a narrower question. A **generalization** treats a family of parameters. A **method** supplies a reusable construction or checker. These labels describe scope and make no claim of priority or external review.
 
+<a id="023"></a>
+
+## 023 · An integrality correction for finite Sidon sets
+
+**Explicit upper-bound improvement** · [Paper](results/023-sidon-correction/SidonCorrection.pdf) · [Lean source](results/023-sidon-correction/SidonCorrection.lean) · [Verification report](results/023-sidon-correction/Verification.pdf)
+
+For all $N\ge 10^{16}$ the maximum size of a Sidon subset of $\{1,\ldots,N\}$ is at most $\sqrt N+(2\sqrt2/3)N^{1/4}+5/12$. The previous [explicit estimate of Nakamoto Umaru](https://doi.org/10.5281/zenodo.24852846) has $4/9$ in the last term and applies from $10^7$. The saving of $1/36$ lowers the integer upper bound by one whenever $N=(72j^2)^2+81j^2$ with $j\ge10^4$.
+
+The proof compares two moving windows whose target counts differ by nearly one half. Integrality forces a positive squared error. This refines the upper bound in [Green’s Problem 31](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=17) while leaving the $N^{1/4}$ coefficient and the lower bound unchanged.
+
+The Lean file adapts the [SidonUpperBound project](https://github.com/hhmm-umr/finite-sidon-upper-bound/tree/d0fed5eb17a0426516170aabfd993b93ab1614cd) under Apache 2.0. The new argument begins with [the half-step comparison](results/023-sidon-correction/SidonCorrection.lean#L3764).
+
+[Squared error](results/023-sidon-correction/SidonCorrection.lean#L3906) · [Every Sidon set](results/023-sidon-correction/SidonCorrection.lean#L4160) · [Maximum](results/023-sidon-correction/SidonCorrection.lean#L4211) · [Infinite sequence](results/023-sidon-correction/SidonCorrection.lean#L4290)
+
 <a id="022"></a>
 
 ## 022 · Counting sets with bounded sum representations

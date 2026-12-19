@@ -14,3 +14,9 @@ and counting definitions from Asaka-Astronage, Apache License 2.0.
 https://github.com/Asaka-Astronage/erdos-logarithmic-representations
 Revision 1255b77afe71f5fd83797b301e6c0fa810f2e3e7. MeanPeak.lean
 describes the changes and includes the license.
+
+Result 023 adapts portions of Nakamoto Umaru's finite Sidon set proof.
+Copyright 2026 The SidonUpperBound Authors. Apache License 2.0.
+https://github.com/hhmm-umr/finite-sidon-upper-bound
+Revision d0fed5eb17a0426516170aabfd993b93ab1614cd.
+SidonCorrection.lean describes the changes. See LICENSES/Apache-2.0.txt.
