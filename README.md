@@ -3,11 +3,19 @@
 **Mounir Sy** · Combinatorics and number theory
 
 [![Lean verification](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml)
-`18 research notes` `18 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
+`19 research notes` `19 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
 
 [Catalogue](CATALOGUE.md) · [Verification](VERIFICATION.md) · [How to cite](#citation) · [Releases](https://github.com/MounirSY4/mathematical-research/releases)
 
 ## Featured results
+
+### Dense infinite rulers with prescribed representation functions
+
+*Improved lower bounds for [infinite rulers](https://arxiv.org/pdf/2606.28651v3#page=9) and [generalized perfect difference sumsets](https://doi.org/10.1137/20M1338873)*
+
+For every $g\ge2$ one set of nonnegative integers realizes each positive difference exactly $g$ times, has at most $g$ unordered representations of any sum, and satisfies $\limsup A(N)/\sqrt N\ge\sqrt{g-1}$. On the full integer line both counts can be prescribed.
+
+[Read the paper](results/019-infinite-rulers/InfiniteRulers.pdf) · [Infinite rulers in Lean](results/019-infinite-rulers/InfiniteRulers.lean#L1154) · [Prior work and scope](CATALOGUE.md#019) · [Verification report](results/019-infinite-rulers/Verification.pdf)
 
 ### Digit cuts in dense sets with bounded representation functions
 
@@ -114,6 +122,7 @@ Each title links to the paper. The [full catalogue](CATALOGUE.md) gives the scop
 
 | ID | Paper | Field | Lean source |
 | :-- | :-- | :-- | :-- |
+| 019 | [Dense infinite rulers with prescribed representation functions](results/019-infinite-rulers/InfiniteRulers.pdf) | Additive combinatorics | [Proof](results/019-infinite-rulers/InfiniteRulers.lean) |
 | 018 | [Digit cuts in dense sets with bounded representation functions](results/018-digit-cuts/DigitCuts.pdf) | Additive combinatorics | [Proof](results/018-digit-cuts/DigitCuts.lean) |
 | 017 | [Dense Sidon sets with small maximum gap](results/017-sidon-gaps/SmallGaps.pdf) | Additive combinatorics | [Proof](results/017-sidon-gaps/SmallGaps.lean) |
 | 016 | [Limits for additive and difference bases in powers of finite abelian groups](results/016-power-bases/PowerBases.pdf) | Additive combinatorics | [Proof](results/016-power-bases/PowerBases.lean) |
@@ -160,6 +169,7 @@ flowchart LR
   S["Complementary sets in group extensions"] --> T["016 · Bases in powers of finite groups"]
   U["Ruzsa sets and plane curves"] --> V["017 · Small gaps in dense Sidon sets"]
   W["Shared offsets in disjoint translates"] --> X["018 · Information in digit cuts"]
+  U --> Y["019 · Prescribed differences and sums"]
 ```
 
 ## Verification

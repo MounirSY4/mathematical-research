@@ -6,6 +6,20 @@ The numbers stay fixed across releases. Each entry links to the manuscript, full
 
 A **resolution** answers the particular question stated in the note. A **partial result** settles a narrower question. A **generalization** treats a family of parameters. A **method** supplies a reusable construction or checker. These labels describe scope and make no claim of priority or external review.
 
+<a id="019"></a>
+
+## 019 · Dense infinite rulers with prescribed representation functions
+
+**Improved bounds** · [Paper](results/019-infinite-rulers/InfiniteRulers.pdf) · [Lean source](results/019-infinite-rulers/InfiniteRulers.lean) · [Verification report](results/019-infinite-rulers/Verification.pdf)
+
+For every $g\ge2$ there is an infinite set of nonnegative integers with every positive difference represented exactly $g$ times, every sum represented at most $g$ times up to order, and $\limsup |A\cap[0,N)|/\sqrt N\ge\sqrt{g-1}$. This improves the $\sqrt{g/2}$ lower bound in [O'Bryant, Theorem 3](https://arxiv.org/pdf/2606.28651v3#page=9) for every $g\ge3$. The upper bound is $\sqrt g$.
+
+On the full integer line one may prescribe both representation functions when they are eventually at least $r+1$ for $r\ge1$. The construction extends any compatible finite set. For each pair of integers $a,w$ with $w>0$, the same set has upper limit at least $\sqrt{rw}$ in $[aN,(a+w)N)$ after normalization by $\sqrt N$. For $r=1$ this improves [Fang's symmetric-interval guarantee](https://doi.org/10.1137/20M1338873) from $1/\sqrt2$ to $\sqrt2$.
+
+The half-line construction bounds sum multiplicity and makes no claim of eventual coverage. The ordinary Sidon case $g=1$ remains outside the argument.
+
+[Finite blocks](results/019-infinite-rulers/InfiniteRulers.lean#L261) · [Mixed pairs](results/019-infinite-rulers/InfiniteRulers.lean#L531) · [Prescribed functions](results/019-infinite-rulers/InfiniteRulers.lean#L1062) · [Half-line](results/019-infinite-rulers/InfiniteRulers.lean#L1071) · [Symmetric intervals](results/019-infinite-rulers/InfiniteRulers.lean#L1145) · [Infinite rulers](results/019-infinite-rulers/InfiniteRulers.lean#L1154)
+
 <a id="018"></a>
 
 ## 018 · Digit cuts in dense sets with bounded representation functions
