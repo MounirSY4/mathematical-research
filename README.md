@@ -3,11 +3,19 @@
 **Mounir Sy** · Combinatorics and number theory
 
 [![Lean verification](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml)
-`17 research notes` `17 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
+`18 research notes` `18 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
 
 [Catalogue](CATALOGUE.md) · [Verification](VERIFICATION.md) · [How to cite](#citation) · [Releases](https://github.com/MounirSY4/mathematical-research/releases)
 
 ## Featured results
+
+### Digit cuts in dense sets with bounded representation functions
+
+*Structural result toward [Green’s Problem 34](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=18)*
+
+For a dense $B_2[g]$ set in $[0,N)$, at most $\lfloor\log_2 g\rfloor$ polynomially separated interior cuts can have $o(\log N)$ mutual information between quotient and remainder. This number is sharp. The moduli need no divisibility relation.
+
+[Read the paper](results/018-digit-cuts/DigitCuts.pdf) · [Information bound in Lean](results/018-digit-cuts/DigitCuts.lean#L875) · [Prior work and scope](CATALOGUE.md#018) · [Verification report](results/018-digit-cuts/Verification.pdf)
 
 ### Dense Sidon sets with small maximum gap
 
@@ -106,6 +114,7 @@ Each title links to the paper. The [full catalogue](CATALOGUE.md) gives the scop
 
 | ID | Paper | Field | Lean source |
 | :-- | :-- | :-- | :-- |
+| 018 | [Digit cuts in dense sets with bounded representation functions](results/018-digit-cuts/DigitCuts.pdf) | Additive combinatorics | [Proof](results/018-digit-cuts/DigitCuts.lean) |
 | 017 | [Dense Sidon sets with small maximum gap](results/017-sidon-gaps/SmallGaps.pdf) | Additive combinatorics | [Proof](results/017-sidon-gaps/SmallGaps.lean) |
 | 016 | [Limits for additive and difference bases in powers of finite abelian groups](results/016-power-bases/PowerBases.pdf) | Additive combinatorics | [Proof](results/016-power-bases/PowerBases.lean) |
 | 015 | [The sharp difference characteristic of finite dihedral groups](results/015-dihedral/Dihedral.pdf) | Combinatorial group theory | [Proof](results/015-dihedral/Dihedral.lean) |
@@ -150,6 +159,7 @@ flowchart LR
   L --> R["015 · Dihedral difference bases"]
   S["Complementary sets in group extensions"] --> T["016 · Bases in powers of finite groups"]
   U["Ruzsa sets and plane curves"] --> V["017 · Small gaps in dense Sidon sets"]
+  W["Shared offsets in disjoint translates"] --> X["018 · Information in digit cuts"]
 ```
 
 ## Verification

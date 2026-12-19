@@ -6,6 +6,20 @@ The numbers stay fixed across releases. Each entry links to the manuscript, full
 
 A **resolution** answers the particular question stated in the note. A **partial result** settles a narrower question. A **generalization** treats a family of parameters. A **method** supplies a reusable construction or checker. These labels describe scope and make no claim of priority or external review.
 
+<a id="018"></a>
+
+## 018 · Digit cuts in dense sets with bounded representation functions
+
+**Partial result** · [Paper](results/018-digit-cuts/DigitCuts.pdf) · [Lean source](results/018-digit-cuts/DigitCuts.lean) · [Verification report](results/018-digit-cuts/Verification.pdf)
+
+Let $A\subset[0,N)$ have at least $c\sqrt N$ elements and at most $g$ unordered representations of each sum, including diagonals. At a modulus $m$, record the quotient and remainder of a uniformly chosen element after a shift. If the successive ratios of the moduli, including the endpoints $1$ and $N$, are at least $N^\eta$ for fixed $\eta>0$, at most $\lfloor\log_2 g\rfloor$ cuts can have mutual information $o(\log N)$. Products of Sidon alphabets attain this number.
+
+For $g=2$ or $3$, subsets with sublogarithmic information at two separated cuts have overlap $o(\sqrt N)$. The proof also gives a necessary condition on every sufficiently long prefix of a hypothetical bounded asymptotic basis.
+
+This addresses [Green’s Problem 34](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=18) with a sharp restriction on digit decompositions. A classification, [Erdős 158](https://www.erdosproblems.com/158) and the Erdős–Turán conjecture remain open here. [Davis’s rectangle estimate](https://itsdavis.com/solved-conjectures/results/erdos-158-two-representations/boxes/) varies the prefix length along a chain of moduli. This result fixes a finite set and allows unrelated moduli.
+
+[Product estimate](results/018-digit-cuts/DigitCuts.lean#L543) · [General bound](results/018-digit-cuts/DigitCuts.lean#L875) · [Two cuts](results/018-digit-cuts/DigitCuts.lean#L886) · [Packing](results/018-digit-cuts/DigitCuts.lean#L1231) · [Overlap](results/018-digit-cuts/DigitCuts.lean#L1243) · [Sharpness](results/018-digit-cuts/DigitCuts.lean#L1617) · [Basis restriction](results/018-digit-cuts/DigitCuts.lean#L1680)
+
 <a id="017"></a>
 
 ## 017 · Dense Sidon sets with small maximum gap
