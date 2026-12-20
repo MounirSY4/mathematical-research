@@ -6,6 +6,22 @@ The numbers stay fixed across releases. Each entry links to the manuscript, full
 
 A **resolution** answers the particular question stated in the note. A **partial result** settles a narrower question. A **generalization** treats a family of parameters. A **method** supplies a reusable construction or checker. These labels describe scope and make no claim of priority or external review.
 
+<a id="027"></a>
+
+## 027 · Dense integer bases with prescribed representation functions
+
+**Resolution of the upper-limit question** · [Paper](results/027-signed-bases/SignedBases.pdf) · [Lean source](results/027-signed-bases/SignedBases.lean) · [Verification report](results/027-signed-bases/Verification.pdf)
+
+For each $h\ge 3$, there is a set $A$ of integers such that every integer is a sum of $h$ elements of $A$ in exactly one way, up to order. Repetitions are allowed. The same set has at least $c_h N^{1/h}$ elements in $[-N,N]$ for infinitely many $N$, for some $c_h>0$. Counting shows that the exponent is best possible.
+
+[Cilleruelo and Nathanson (2007), p. 4](https://arxiv.org/pdf/0708.2853#page=4) discuss the higher-order question after Theorem 3. Their Corollary 3 allows a loss tending to infinity arbitrarily slowly. Here one can remove that loss even for prescribed representation counts with finitely many zeros. The construction uses separated finite sets to preserve all previous representations.
+
+[Wang and Yang](https://arxiv.org/pdf/2611.01871v2#page=2) obtained positive upper limits for $B_h$ sets of positive integers, which require at most one representation. Our integer basis also covers every integer. For positive $B_h$ sets separately, we extend their range of attainable upper limits from $h^{-2/h}$ to $(a^2+ab+b^2)^{-1/h}$ whenever $a+b=h$ with coprime positive $a,b$. For $2\le m\le h$, an infinite positive $B_h$ set can be maximal $B_m$ exactly when $h<2m$.
+
+The growth assertion concerns infinitely many radii. The best leading constant and the possibility of this growth at every sufficiently large radius are separate questions.
+
+[Unique basis](results/027-signed-bases/SignedBases.lean#L3240) · [Prescribed counts](results/027-signed-bases/SignedBases.lean#L2742) · [Counting bound](results/027-signed-bases/SignedBases.lean#L1771) · [Positive sets](results/027-signed-bases/SignedBases.lean#L2847) · [Maximality cutoff](results/027-signed-bases/SignedBases.lean#L3230)
+
 <a id="026"></a>
 
 ## 026 · Perfect difference sets and unique sums with exponent 2.99

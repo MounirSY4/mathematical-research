@@ -3,11 +3,19 @@
 **Mounir Sy** · Combinatorics and number theory
 
 [![Lean verification](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml)
-`26 research notes` `26 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
+`27 research notes` `27 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
 
 [Catalogue](CATALOGUE.md) · [Verification](VERIFICATION.md) · [How to cite](#citation) · [Releases](https://github.com/MounirSY4/mathematical-research/releases)
 
 ## Featured results
+
+### Dense integer bases with prescribed representation functions
+
+*Cilleruelo and Nathanson · [The upper-limit question for unique representation bases (2007)](https://arxiv.org/pdf/0708.2853#page=4)*
+
+For each $h\ge 3$, there is a set $A$ of integers such that every integer is a sum of $h$ elements of $A$ in exactly one way, up to order. Repetitions are allowed. The same set has at least $c_h N^{1/h}$ elements in $[-N,N]$ for infinitely many $N$, for some $c_h>0$. Counting shows that the exponent is best possible.
+
+[Read the paper](results/027-signed-bases/SignedBases.pdf) · [Unique representations in Lean](results/027-signed-bases/SignedBases.lean#L3240) · [Prescribed counts](results/027-signed-bases/SignedBases.lean#L2742) · [Prior work and scope](CATALOGUE.md#027) · [Verification report](results/027-signed-bases/Verification.pdf)
 
 ### Perfect difference sets and unique sums with exponent 2.99
 
@@ -83,6 +91,7 @@ Each title links to the paper. The [full catalogue](CATALOGUE.md) gives the scop
 
 | ID | Paper | Field | Lean source |
 | :-- | :-- | :-- | :-- |
+| 027 | [Dense integer bases with prescribed representation functions](results/027-signed-bases/SignedBases.pdf) | Additive number theory | [Proof](results/027-signed-bases/SignedBases.lean) |
 | 026 | [Perfect difference sets and unique sums with exponent 2.99](results/026-perfect-differences/PerfectDifferences.pdf) | Additive number theory | [Proof](results/026-perfect-differences/PerfectDifferences.lean) |
 | 025 | [Distinct summands in sparse additive bases](results/025-distinct-summands/DistinctSummands.pdf) | Additive number theory | [Proof](results/025-distinct-summands/DistinctSummands.lean) |
 | 024 | [Triple-sum relations in dense Sidon sets](results/024-triple-sums/TripleSums.pdf) | Additive combinatorics | [Proof](results/024-triple-sums/TripleSums.lean) |
@@ -146,6 +155,7 @@ flowchart LR
   AI["Dimension bound from translates"] --> AH
   AJ["Popular differences and the Plünnecke–Ruzsa inequality"] --> AK["025 · Distinct summands in sparse bases"]
   AL["Overlapping congruence tests and signed pairs"] --> AM["026 · Perfect differences and unique sums"]
+  AN["Separated finite sets and prescribed representations"] --> AO["027 · Dense integer bases"]
 ```
 
 ## Verification

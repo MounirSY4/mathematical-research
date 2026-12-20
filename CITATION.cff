@@ -6,7 +6,7 @@ authors:
   - family-names: Sy
     given-names: Mounir
 repository-code: "https://github.com/MounirSY4/mathematical-research"
-version: "1.16.0"
+version: "1.17.0"
 date-released: "2026-12-20"
 keywords:
   - combinatorics
