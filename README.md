@@ -3,11 +3,21 @@
 **Mounir Sy** · Combinatorics and number theory
 
 [![Lean verification](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml)
-`27 research notes` `27 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
+`28 research notes` `28 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
 
 [Catalogue](CATALOGUE.md) · [Verification](VERIFICATION.md) · [How to cite](#citation) · [Releases](https://github.com/MounirSY4/mathematical-research/releases)
 
 ## Featured results
+
+### The complexity of completing a Sidon set
+
+*Cilleruelo and Nathanson · [Problem 4.2 (2008)](https://matematicas.uam.es/~franciscojavier.cilleruelo/Papers/combinatorica.pdf#page=12)*
+
+Which Sidon sets of positive integers are contained in a perfect difference set? The class is complete analytic. No Borel test works even when every input lies between two fixed infinite Sidon sets.
+
+One infinite Sidon set admits an extension representing every positive difference except $10^{8n}$, for any prescribed $n\ge 0$. The same starting set has no extension representing them all exactly once.
+
+[Read the paper](results/028-sidon-completion/SidonCompletion.pdf) · [Complexity in Lean](results/028-sidon-completion/SidonCompletion.lean#L1903) · [One omission](results/028-sidon-completion/SidonCompletion.lean#L2236) · [Prior work and scope](CATALOGUE.md#028) · [Verification report](results/028-sidon-completion/Verification.pdf)
 
 ### Dense integer bases with prescribed representation functions
 
@@ -91,6 +101,7 @@ Each title links to the paper. The [full catalogue](CATALOGUE.md) gives the scop
 
 | ID | Paper | Field | Lean source |
 | :-- | :-- | :-- | :-- |
+| 028 | [The complexity of completing a Sidon set](results/028-sidon-completion/SidonCompletion.pdf) | Additive number theory and descriptive set theory | [Proof](results/028-sidon-completion/SidonCompletion.lean) |
 | 027 | [Dense integer bases with prescribed representation functions](results/027-signed-bases/SignedBases.pdf) | Additive number theory | [Proof](results/027-signed-bases/SignedBases.lean) |
 | 026 | [Perfect difference sets and unique sums with exponent 2.99](results/026-perfect-differences/PerfectDifferences.pdf) | Additive number theory | [Proof](results/026-perfect-differences/PerfectDifferences.lean) |
 | 025 | [Distinct summands in sparse additive bases](results/025-distinct-summands/DistinctSummands.pdf) | Additive number theory | [Proof](results/025-distinct-summands/DistinctSummands.lean) |
@@ -156,6 +167,7 @@ flowchart LR
   AJ["Popular differences and the Plünnecke–Ruzsa inequality"] --> AK["025 · Distinct summands in sparse bases"]
   AL["Overlapping congruence tests and signed pairs"] --> AM["026 · Perfect differences and unique sums"]
   AN["Separated finite sets and prescribed representations"] --> AO["027 · Dense integer bases"]
+  AP["Compatible choices and unique differences"] --> AQ["028 · Sidon completion"]
 ```
 
 ## Verification

@@ -6,6 +6,22 @@ The numbers stay fixed across releases. Each entry links to the manuscript, full
 
 A **resolution** answers the particular question stated in the note. A **partial result** settles a narrower question. A **generalization** treats a family of parameters. A **method** supplies a reusable construction or checker. These labels describe scope and make no claim of priority or external review.
 
+<a id="028"></a>
+
+## 028 · The complexity of completing a Sidon set
+
+**Classification** · [Paper](results/028-sidon-completion/SidonCompletion.pdf) · [Lean source](results/028-sidon-completion/SidonCompletion.lean) · [Verification report](results/028-sidon-completion/Verification.pdf)
+
+Which Sidon sets of positive integers are contained in a perfect difference set? The class is complete analytic. No Borel test works even when every input lies between two fixed infinite Sidon sets.
+
+[Cilleruelo and Nathanson, Problem 4.2](https://matematicas.uam.es/~franciscojavier.cilleruelo/Papers/combinatorica.pdf#page=12) asked for a criterion for containment. Their [2006 preprint, Problem 2](https://arxiv.org/pdf/math/0609244#page=10) already gives a counterexample to universal completion. Here a position records finitely many additional points. Eliminate a position once all its successors have been eliminated. The initial position survives exactly when a completion exists.
+
+Every analytic subset of Baire space reduces continuously to completion, even with any consistent finite initial segment and an arbitrary sparsity requirement on all positive Sidon extensions. On inputs known to admit a completion, no Borel selector always finds one.
+
+For the differences $10^{8n}$, the families of simultaneous requests attainable in positive Sidon extensions are precisely the nonempty analytic hereditary families. In particular, one input admits a maximal extension missing just $10^{8n}$ for each choice of $n$, yet admits no perfect extension.
+
+[Definitions](results/028-sidon-completion/SidonCompletion.lean#L51) · [Criterion](results/028-sidon-completion/SidonCompletion.lean#L1377) · [Analyticity](results/028-sidon-completion/SidonCompletion.lean#L1260) · [Local complexity](results/028-sidon-completion/SidonCompletion.lean#L1903) · [Request families](results/028-sidon-completion/SidonCompletion.lean#L1724) · [No Borel growth bounds](results/028-sidon-completion/SidonCompletion.lean#L2175) · [One omission](results/028-sidon-completion/SidonCompletion.lean#L2236)
+
 <a id="027"></a>
 
 ## 027 · Dense integer bases with prescribed representation functions
