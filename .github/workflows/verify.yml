@@ -50,8 +50,8 @@ jobs:
           touch "$log"
           {
             echo "## Verified Lean sources"
-            awk -v total="${#sources[@]}" '/^Passed / {n++; a+=$3} END {printf "%d of %d sources passed with %d axiom reports.\n\n",n,total,a}' "$log"
+            awk -v total="${#sources[@]}" '/^Passed / {n++; a+=substr($3,2)} END {printf "%d of %d sources passed with %d axiom reports.\n\n",n,total,a}' "$log"
             echo '| Source | Axiom reports | Fresh replay |'
             echo '| --- | ---: | --- |'
-            awk '/^Passed / {printf "| %s | %d | Passed |\n",$2,$3}' "$log" | sort
+            awk '/^Passed / {printf "| %s | %d | Passed |\n",$2,substr($3,2)}' "$log" | sort
           } >> "$GITHUB_STEP_SUMMARY"
