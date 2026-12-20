@@ -26,3 +26,9 @@ Formal Conjectures, Erdős Problem 338. Copyright 2026 The Formal
 Conjectures Authors. Apache License 2.0. The file adapts the imports
 and namespace context and supplies separate quantitative proofs.
 https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/ErdosProblems/338.lean
+
+Result 026 follows the difference-bijection formulation in Formal
+Conjectures, Erdős Problem 1194. Copyright 2026 The Formal Conjectures
+Authors. Apache License 2.0. The new file imposes positivity and
+supplies proofs of endpoint and counting bounds in its own namespace.
+https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1194.lean

@@ -6,6 +6,20 @@ The numbers stay fixed across releases. Each entry links to the manuscript, full
 
 A **resolution** answers the particular question stated in the note. A **partial result** settles a narrower question. A **generalization** treats a family of parameters. A **method** supplies a reusable construction or checker. These labels describe scope and make no claim of priority or external review.
 
+<a id="026"></a>
+
+## 026 · Perfect difference sets and unique sums with exponent 2.99
+
+**Partial result** · [Paper](results/026-perfect-differences/PerfectDifferences.pdf) · [Lean source](results/026-perfect-differences/PerfectDifferences.lean) · [Verification report](results/026-perfect-differences/Verification.pdf)
+
+On an infinite ruler, mark positive integers so that every positive distance $n$ occurs exactly once. How far along the ruler must you look to find the two marks? There is a single ruler on which the larger mark is always $O(n^{2.99})$. On the whole integer line, a second set gives the same bound for both unique differences and unique unordered sums.
+
+[Schulze and collaborators](https://github.com/schulzee/erdos1194-upper-bound) obtained $O(n^3/\log n)$. The construction builds on the written $O(n^{2.9999})$ estimate of [Davis and collaborators](https://itsdavis.com/solved-conjectures/results/erdos-1194-perfect-differences/proof/). The saving in the exponent below 3 increases from $0.0001$ to $0.01$. The optimal growth in [Erdős #1194](https://users.renyi.hu/~p_erdos/1980-03.pdf#page=12) remains open.
+
+[Chen and Fang](https://doi.org/10.1016/j.ejc.2024.104080) established simultaneous uniqueness with a binary restriction. Here both entries in the unique representation of a nonzero target $z$ have absolute value $O(|z|^{2.99})$. For each operation and each sign, exactly $\Theta(M^{200/299})$ targets with $1\le |z|\le M$ have both entries below $|z|^{2.99}/5$ in absolute value in this construction.
+
+[Positive differences](results/026-perfect-differences/PerfectDifferences.lean#L4220) · [Simultaneous uniqueness](results/026-perfect-differences/PerfectDifferences.lean#L4115) · [Signed counts](results/026-perfect-differences/PerfectDifferences.lean#L4951) · [Positive counts](results/026-perfect-differences/PerfectDifferences.lean#L4967)
+
 <a id="025"></a>
 
 ## 025 · Distinct summands in sparse additive bases

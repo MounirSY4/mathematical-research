@@ -3,11 +3,19 @@
 **Mounir Sy** · Combinatorics and number theory
 
 [![Lean verification](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml)
-`25 research notes` `25 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
+`26 research notes` `26 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
 
 [Catalogue](CATALOGUE.md) · [Verification](VERIFICATION.md) · [How to cite](#citation) · [Releases](https://github.com/MounirSY4/mathematical-research/releases)
 
 ## Featured results
+
+### Perfect difference sets and unique sums with exponent 2.99
+
+*Progress on [Erdős #1194](https://www.erdosproblems.com/1194)*
+
+On an infinite ruler, mark positive integers so that every positive distance $n$ occurs exactly once. How far along the ruler must you look to find the two marks? There is a single ruler on which the larger mark is always $O(n^{2.99})$. On the whole integer line, a second set gives the same bound for both unique differences and unique unordered sums.
+
+[Read the paper](results/026-perfect-differences/PerfectDifferences.pdf) · [Positive integers in Lean](results/026-perfect-differences/PerfectDifferences.lean#L4220) · [Sums and differences in Lean](results/026-perfect-differences/PerfectDifferences.lean#L4115) · [Prior work and scope](CATALOGUE.md#026) · [Verification report](results/026-perfect-differences/Verification.pdf)
 
 ### Distinct summands in sparse additive bases
 
@@ -75,6 +83,7 @@ Each title links to the paper. The [full catalogue](CATALOGUE.md) gives the scop
 
 | ID | Paper | Field | Lean source |
 | :-- | :-- | :-- | :-- |
+| 026 | [Perfect difference sets and unique sums with exponent 2.99](results/026-perfect-differences/PerfectDifferences.pdf) | Additive number theory | [Proof](results/026-perfect-differences/PerfectDifferences.lean) |
 | 025 | [Distinct summands in sparse additive bases](results/025-distinct-summands/DistinctSummands.pdf) | Additive number theory | [Proof](results/025-distinct-summands/DistinctSummands.lean) |
 | 024 | [Triple-sum relations in dense Sidon sets](results/024-triple-sums/TripleSums.pdf) | Additive combinatorics | [Proof](results/024-triple-sums/TripleSums.lean) |
 | 023 | [An integrality correction for finite Sidon sets](results/023-sidon-correction/SidonCorrection.pdf) | Additive combinatorics | [Proof](results/023-sidon-correction/SidonCorrection.lean) |
@@ -136,6 +145,7 @@ flowchart LR
   AE -->|Sidon construction| AH["024 · Triple-sum relations"]
   AI["Dimension bound from translates"] --> AH
   AJ["Popular differences and the Plünnecke–Ruzsa inequality"] --> AK["025 · Distinct summands in sparse bases"]
+  AL["Overlapping congruence tests and signed pairs"] --> AM["026 · Perfect differences and unique sums"]
 ```
 
 ## Verification
