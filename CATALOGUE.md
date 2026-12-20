@@ -6,6 +6,22 @@ The numbers stay fixed across releases. Each entry links to the manuscript, full
 
 A **resolution** answers the particular question stated in the note. A **partial result** settles a narrower question. A **generalization** treats a family of parameters. A **method** supplies a reusable construction or checker. These labels describe scope and make no claim of priority or external review.
 
+<a id="029"></a>
+
+## 029 · The sharp threshold for completing a Sidon set
+
+**Sharp threshold** · [Paper](results/029-completion-threshold/TripleCompletion.pdf) · [Lean source](results/029-completion-threshold/TripleCompletion.lean) · [Verification report](results/029-completion-threshold/Verification.pdf)
+
+Call a set $B_h$ if each sum of $h$ of its elements determines the summands up to order, with repetition allowed. Can we keep all the elements of an infinite $B_h$ set of positive integers and add marks until every positive distance occurs exactly once?
+
+For $h=3$ the problem is complete analytic. No Borel test decides it, even with a prescribed admissible finite beginning and arbitrarily sparse growth. For $h\ge 4$ every input has a completion. One can choose it by a pointwise limit of continuous maps. No continuous choice works on all completable inputs. In the sense of Baire category, a typical infinite Sidon set is already perfect, whereas a typical infinite $B_3$ set has no completion.
+
+For every $m\ge 2$, every infinite $B_h$ subset of the integers extends to a unique unordered $m$-term sum basis of the integers exactly when $h\ge 2m$. The same threshold holds for simultaneous mixed sums and differences of total order $m$ on positive inputs. The descriptive complexity classification concerns perfect differences.
+
+The proof combines the constructions of [027](#027) and [028](#028). The new reduction preserves three-term uniqueness. The threshold refines the containment question in [Cilleruelo and Nathanson, Problem 4.2](https://matematicas.uam.es/~franciscojavier.cilleruelo/Papers/combinatorica.pdf#page=12).
+
+[Difference dichotomy](results/029-completion-threshold/TripleCompletion.lean#L3810) · [Prescribed beginning](results/029-completion-threshold/TripleCompletion.lean#L3854) · [Choice of completion](results/029-completion-threshold/TripleCompletion.lean#L4433) · [Generic behavior](results/029-completion-threshold/TripleCompletion.lean#L4667) · [Mixed signs](results/029-completion-threshold/TripleCompletion.lean#L1355) · [Unique sums](results/029-completion-threshold/TripleCompletion.lean#L1369)
+
 <a id="028"></a>
 
 ## 028 · The complexity of completing a Sidon set

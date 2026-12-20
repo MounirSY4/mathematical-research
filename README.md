@@ -3,11 +3,17 @@
 **Mounir Sy** · Combinatorics and number theory
 
 [![Lean verification](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml)
-`28 research notes` `28 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
+`29 research notes` `29 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
 
 [Catalogue](CATALOGUE.md) · [Verification](VERIFICATION.md) · [How to cite](#citation) · [Releases](https://github.com/MounirSY4/mathematical-research/releases)
 
 ## Featured results
+
+### The sharp threshold for completing a Sidon set
+
+Every infinite set of positive integers with unique unordered four-term sums extends to a set realizing each positive distance exactly once. For three-term sums the completion problem is complete analytic. Repeated summands are allowed.
+
+[Read the paper](results/029-completion-threshold/TripleCompletion.pdf) · [Threshold in Lean](results/029-completion-threshold/TripleCompletion.lean#L3810) · [Higher orders](results/029-completion-threshold/TripleCompletion.lean#L1369) · [Prior work and scope](CATALOGUE.md#029) · [Verification report](results/029-completion-threshold/Verification.pdf)
 
 ### The complexity of completing a Sidon set
 
@@ -101,6 +107,7 @@ Each title links to the paper. The [full catalogue](CATALOGUE.md) gives the scop
 
 | ID | Paper | Field | Lean source |
 | :-- | :-- | :-- | :-- |
+| 029 | [The sharp threshold for completing a Sidon set](results/029-completion-threshold/TripleCompletion.pdf) | Additive number theory and descriptive set theory | [Proof](results/029-completion-threshold/TripleCompletion.lean) |
 | 028 | [The complexity of completing a Sidon set](results/028-sidon-completion/SidonCompletion.pdf) | Additive number theory and descriptive set theory | [Proof](results/028-sidon-completion/SidonCompletion.lean) |
 | 027 | [Dense integer bases with prescribed representation functions](results/027-signed-bases/SignedBases.pdf) | Additive number theory | [Proof](results/027-signed-bases/SignedBases.lean) |
 | 026 | [Perfect difference sets and unique sums with exponent 2.99](results/026-perfect-differences/PerfectDifferences.pdf) | Additive number theory | [Proof](results/026-perfect-differences/PerfectDifferences.lean) |

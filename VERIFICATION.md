@@ -2,14 +2,14 @@
 
 [Overview](README.md) · [Catalogue and theorem links](CATALOGUE.md) · [GitHub Actions](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml)
 
-The twenty-seven files are independent. Two files can include the same helper declarations, so check each in its own process. The scripts use Bash, Git, standard command-line utilities and [Elan](https://github.com/leanprover/elan).
+Each Lean file is self-contained apart from its Mathlib imports. Two files can include the same helper declarations, so check each in its own process. The scripts use Bash, Git, standard command-line utilities and [Elan](https://github.com/leanprover/elan).
 
-## Reproduce version 1.18.0
+## Reproduce version 1.19.0
 
-Clone the public release on macOS or Linux. Omit `--branch v1.18.0` to check the latest commit instead.
+Clone the public release on macOS or Linux. Omit `--branch v1.19.0` to check the latest commit instead.
 
 ```bash
-git clone --branch v1.18.0 https://github.com/MounirSY4/mathematical-research.git
+git clone --branch v1.19.0 https://github.com/MounirSY4/mathematical-research.git
 cd mathematical-research
 shasum -a 256 -c results/SHA256SUMS
 lean --version
@@ -22,7 +22,7 @@ On Linux, `sha256sum --check results/SHA256SUMS` also works. The cache command f
 The final command compiles every source, checks its axiom reports and runs `leanchecker --fresh` on its compiled module. It stops on failure. For this release, expect the following final line.
 
 ```text
-Passed 28 files, 3783 axiom reports and 28 fresh replays.
+Passed 29 files, 4138 axiom reports and 29 fresh replays.
 ```
 
 ## Inspect a single proof
@@ -54,6 +54,7 @@ The [Lake configuration](lakefile.toml) supplies Mathlib. Use the verification s
 
 | ID | Source | Reports |
 | :-- | :-- | --: |
+| 029 | [TripleCompletion.lean](results/029-completion-threshold/TripleCompletion.lean) | 355 |
 | 028 | [SidonCompletion.lean](results/028-sidon-completion/SidonCompletion.lean) | 179 |
 | 027 | [SignedBases.lean](results/027-signed-bases/SignedBases.lean) | 204 |
 | 026 | [PerfectDifferences.lean](results/026-perfect-differences/PerfectDifferences.lean) | 333 |
@@ -82,7 +83,7 @@ The [Lake configuration](lakefile.toml) supplies Mathlib. Use the verification s
 | 003 | [PellMultiplicity.lean](results/003-pell-multiplicity/PellMultiplicity.lean) | 46 |
 | 002 | [CriticalGaps.lean](results/002-critical-gaps/CriticalGaps.lean) | 25 |
 | 001 | [SeparatedComplete.lean](results/001-separated-permutations/SeparatedComplete.lean) | 29 |
-| | **Total** | **3783** |
+| | **Total** | **4138** |
 
 The [script](scripts/verify.sh) treats Lean warnings as errors. It screens the source for `sorry`, `admit`, `axiom` and `native_decide`. It requires one report per explicit `#print axioms` command. Each report must list no axioms or a subset of `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -92,4 +93,4 @@ These are counts of reports. They include definitions and supporting lemmas, and
 
 [LeanChecker](https://github.com/leanprover/lean4/blob/v4.33.0/src/LeanChecker.lean) replays the module and its imports in an empty Lean environment with `--fresh`. This uses Lean’s own kernel. Reviewers still need to compare the formal definitions with the mathematical questions. Verification does not establish priority or peer review.
 
-The [workflow](.github/workflows/verify.yml) checks the [84 file hashes](results/SHA256SUMS) and runs the same script on Ubuntu with up to three concurrent processes. It runs on pushes to `main`, pull requests and manual requests. New runs queue behind an active check on the same ref. The run summary lists each source that completed compilation, axiom audit and fresh replay.
+The [workflow](.github/workflows/verify.yml) checks the [87 file hashes](results/SHA256SUMS) and runs the same script on Ubuntu with up to three concurrent processes. It runs on pushes to `main`, pull requests and manual requests. New runs queue behind an active check on the same ref. The run summary lists each source that completed compilation, axiom audit and fresh replay.
