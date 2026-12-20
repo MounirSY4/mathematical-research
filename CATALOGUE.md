@@ -6,6 +6,18 @@ The numbers stay fixed across releases. Each entry links to the manuscript, full
 
 A **resolution** answers the particular question stated in the note. A **partial result** settles a narrower question. A **generalization** treats a family of parameters. A **method** supplies a reusable construction or checker. These labels describe scope and make no claim of priority or external review.
 
+<a id="025"></a>
+
+## 025 · Distinct summands in sparse additive bases
+
+**Quantitative bounds** · [Paper](results/025-distinct-summands/DistinctSummands.pdf) · [Lean source](results/025-distinct-summands/DistinctSummands.lean) · [Verification report](results/025-distinct-summands/Verification.pdf)
+
+Suppose every sufficiently large integer is a sum of at most $h$ elements of $A$ with repetitions allowed, where $h\ge2$. Put $M(n)=1+|A\cap[1,n]|$. If $M(n)=O(n^{1/h})$, every sufficiently large $n$ is a sum of exactly $2h$ distinct positive elements of $A$. If $M(n)^{h-1}=o(n)$, exactly $3h-1$ distinct positive summands suffice.
+
+[Yi Yu](https://aixiv.online/abs/2612.00771) obtained $3h$ summands under the second hypothesis. The shorter representations come with a smaller guaranteed count. In the thin case, one can choose $\gg M(n)$ pairwise disjoint representations with every term larger than a fixed positive multiple of $n$. These are quantitative results for two growth conditions in the setting of [Erdős #338](https://www.erdosproblems.com/338). The optimal order in these classes remains a separate question.
+
+[Ordinary order](results/025-distinct-summands/DistinctSummands.lean#L650) · [Representations](results/025-distinct-summands/DistinctSummands.lean#L837) · [Thin count](results/025-distinct-summands/DistinctSummands.lean#L1093) · [Disjoint representations](results/025-distinct-summands/DistinctSummands.lean#L1223) · [Sparse count](results/025-distinct-summands/DistinctSummands.lean#L1815) · [Sparse order](results/025-distinct-summands/DistinctSummands.lean#L1906)
+
 <a id="024"></a>
 
 ## 024 · Triple-sum relations in dense Sidon sets

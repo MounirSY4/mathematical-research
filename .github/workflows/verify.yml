@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: verify-${{ github.ref }}
-  cancel-in-progress: true
+  queue: max
 
 jobs:
   verify:
@@ -39,5 +39,19 @@ jobs:
           bash scripts/cache.sh
           git diff --exit-code -- lake-manifest.json lean-toolchain
       - name: Compile, audit axioms and run fresh kernel replays
+        shell: bash
         run: |
-          printf '%s\0' results/*/*.lean | lake env xargs -0 -P 3 -n 1 bash scripts/verify.sh
+          printf '%s\0' results/*/*.lean | lake env xargs -0 -P 3 -n 1 bash scripts/verify.sh | tee "$RUNNER_TEMP/verification.log"
+      - name: Summarize completed replays
+        if: always()
+        run: |
+          sources=(results/*/*.lean)
+          log="$RUNNER_TEMP/verification.log"
+          touch "$log"
+          {
+            echo "## Verified Lean sources"
+            awk -v total="${#sources[@]}" '/^Passed / {n++; a+=$3} END {printf "%d of %d sources passed with %d axiom reports.\n\n",n,total,a}' "$log"
+            echo '| Source | Axiom reports | Fresh replay |'
+            echo '| --- | ---: | --- |'
+            awk '/^Passed / {printf "| %s | %d | Passed |\n",$2,$3}' "$log" | sort
+          } >> "$GITHUB_STEP_SUMMARY"

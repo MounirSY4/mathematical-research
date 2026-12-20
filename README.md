@@ -3,11 +3,31 @@
 **Mounir Sy** · Combinatorics and number theory
 
 [![Lean verification](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/MounirSY4/mathematical-research/actions/workflows/verify.yml)
-`24 research notes` `24 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
+`25 research notes` `25 Lean formalizations` `Lean 4.33.0` `Mathlib 4.33.0`
 
 [Catalogue](CATALOGUE.md) · [Verification](VERIFICATION.md) · [How to cite](#citation) · [Releases](https://github.com/MounirSY4/mathematical-research/releases)
 
 ## Featured results
+
+### Distinct summands in sparse additive bases
+
+Suppose every sufficiently large integer is a sum of at most $h$ elements of $A$ with repetitions allowed, where $h\ge2$. Put $M(n)=1+|A\cap[1,n]|$. If $M(n)=O(n^{1/h})$, every sufficiently large $n$ is a sum of exactly $2h$ distinct positive elements of $A$. If $M(n)^{h-1}=o(n)$, exactly $3h-1$ distinct positive summands suffice.
+
+[Read the paper](results/025-distinct-summands/DistinctSummands.pdf) · [Thin case in Lean](results/025-distinct-summands/DistinctSummands.lean#L1191) · [Sparse case](results/025-distinct-summands/DistinctSummands.lean#L1906) · [Prior work and scope](CATALOGUE.md#025) · [Verification report](results/025-distinct-summands/Verification.pdf)
+
+### Restricted additive bases in cyclic groups and directions in finite planes
+
+*Ben Green · [Prime variant after Problem 33](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=18) · Andrew Granville · [Problem 5.2 in Croot and Lev](https://ecroot.math.gatech.edu/E2S-01-11.pdf#page=18)*
+
+Choose the number of positions on a clock in advance. How few positions can we mark so that every position is a sum of two **distinct** marks? For every sufficiently large order $N$, a set $A$ of residues exists with
+
+$$
+\{x+y:x,y\in A,\ x\ne y\}=\mathbb Z/N\mathbb Z,\qquad |A|=(\sqrt{2}+o(1))\sqrt N.
+$$
+
+This includes prime orders. At order $q-1$, the construction gives points on the hyperbola $xy=1$ over a field of size $q$. Their chords realize every nonzero slope. Two extra points supply the axes. The minimum number of points determining every direction in the plane is $(\sqrt{2}+o(1))\sqrt q$ over all finite fields.
+
+[Read the paper](results/013-strict-bases/Directions.pdf) · [All orders in Lean](results/013-strict-bases/Directions.lean#L4062) · [Prime orders](results/013-strict-bases/Directions.lean#L4077) · [Finite planes](results/013-strict-bases/Directions.lean#L4219) · [Verification report](results/013-strict-bases/Verification.pdf)
 
 ### An integrality correction for finite Sidon sets
 
@@ -49,26 +69,13 @@ For every sufficiently large prime $p$ there is a Sidon set of $k=p-1$ integers 
 
 [Read the paper](results/017-sidon-gaps/SmallGaps.pdf) · [Main theorem in Lean](results/017-sidon-gaps/SmallGaps.lean#L3089) · [Prior work and scope](CATALOGUE.md#017) · [Verification report](results/017-sidon-gaps/Verification.pdf)
 
-### Restricted additive bases in cyclic groups and directions in finite planes
-
-*Ben Green · [Prime variant after Problem 33](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=18) · Andrew Granville · [Problem 5.2 in Croot and Lev](https://ecroot.math.gatech.edu/E2S-01-11.pdf#page=18)*
-
-Choose the number of positions on a clock in advance. How few positions can we mark so that every position is a sum of two **distinct** marks? For every sufficiently large order $N$, a set $A$ of residues exists with
-
-$$
-\{x+y:x,y\in A,\ x\ne y\}=\mathbb Z/N\mathbb Z,\qquad |A|=(\sqrt{2}+o(1))\sqrt N.
-$$
-
-This includes prime orders. At order $q-1$, the construction gives points on the hyperbola $xy=1$ over a field of size $q$. Their chords realize every nonzero slope. Two extra points supply the axes. The minimum number of points determining every direction in the plane is $(\sqrt{2}+o(1))\sqrt q$ over all finite fields.
-
-[Read the paper](results/013-strict-bases/Directions.pdf) · [All orders in Lean](results/013-strict-bases/Directions.lean#L4062) · [Prime orders](results/013-strict-bases/Directions.lean#L4077) · [Finite planes](results/013-strict-bases/Directions.lean#L4219) · [Verification report](results/013-strict-bases/Verification.pdf)
-
 ## Research catalogue
 
 Each title links to the paper. The [full catalogue](CATALOGUE.md) gives the scope, principal declarations and verification report for each result.
 
 | ID | Paper | Field | Lean source |
 | :-- | :-- | :-- | :-- |
+| 025 | [Distinct summands in sparse additive bases](results/025-distinct-summands/DistinctSummands.pdf) | Additive number theory | [Proof](results/025-distinct-summands/DistinctSummands.lean) |
 | 024 | [Triple-sum relations in dense Sidon sets](results/024-triple-sums/TripleSums.pdf) | Additive combinatorics | [Proof](results/024-triple-sums/TripleSums.lean) |
 | 023 | [An integrality correction for finite Sidon sets](results/023-sidon-correction/SidonCorrection.pdf) | Additive combinatorics | [Proof](results/023-sidon-correction/SidonCorrection.lean) |
 | 022 | [Counting sets with bounded sum representations](results/022-sum-codes/SumCodes.pdf) | Additive combinatorics | [Proof](results/022-sum-codes/SumCodes.lean) |
@@ -128,6 +135,7 @@ flowchart LR
   AF["Umaru’s window estimates and integral counts"] --> AG["023 · Finite Sidon bound"]
   AE -->|Sidon construction| AH["024 · Triple-sum relations"]
   AI["Dimension bound from translates"] --> AH
+  AJ["Popular differences and the Plünnecke–Ruzsa inequality"] --> AK["025 · Distinct summands in sparse bases"]
 ```
 
 ## Verification

@@ -20,3 +20,9 @@ Copyright 2026 The SidonUpperBound Authors. Apache License 2.0.
 https://github.com/hhmm-umr/finite-sidon-upper-bound
 Revision d0fed5eb17a0426516170aabfd993b93ab1614cd.
 SidonCorrection.lean describes the changes. See LICENSES/Apache-2.0.txt.
+
+Result 025 uses the ordinary and restricted order definitions from
+Formal Conjectures, Erdős Problem 338. Copyright 2026 The Formal
+Conjectures Authors. Apache License 2.0. The file adapts the imports
+and namespace context and supplies separate quantitative proofs.
+https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/ErdosProblems/338.lean
